@@ -67,7 +67,24 @@ def validate(root: Path) -> list[str]:
                         errors.append(f"{source.relative_to(root)}:{number}: missing anchor: {raw}")
     for schema in sorted(root.rglob("*.schema.json")):
         try:
-            json.loads(schema.read_text(encoding="utf-8"))
+            document = json.loads(schema.read_text(encoding="utf-8"))
+            if document.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
+                errors.append(f"{schema.relative_to(root)}: unsupported or missing JSON Schema dialect")
+            if document.get("type") != "object":
+                errors.append(f"{schema.relative_to(root)}: top-level schema must describe an object")
+            properties = document.get("properties")
+            required = document.get("required")
+            if not isinstance(properties, dict) or not isinstance(required, list):
+                errors.append(f"{schema.relative_to(root)}: properties and required must be declared")
+            elif not set(required).issubset(properties):
+                errors.append(f"{schema.relative_to(root)}: required fields missing from properties")
+            for name, definition in (properties or {}).items():
+                pattern = definition.get("pattern") if isinstance(definition, dict) else None
+                if pattern:
+                    try:
+                        re.compile(pattern)
+                    except re.error as exc:
+                        errors.append(f"{schema.relative_to(root)}: invalid pattern for {name}: {exc}")
         except (OSError, json.JSONDecodeError) as exc:
             errors.append(f"{schema.relative_to(root)}: invalid JSON: {exc}")
     return errors
