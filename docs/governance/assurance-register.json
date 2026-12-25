@@ -1,0 +1,75 @@
+{
+  "version": "1.0.0",
+  "repository": "RobertSoftwareLabsCompany/PRSL-AI_Ecosytem_Platform_System",
+  "records": [
+    {
+      "id": "G-01",
+      "title": "ADP standards governance",
+      "status": "specified_external_approval_pending",
+      "evidence": [
+        "docs/standards/adp-standards-governance.md",
+        "docs/standards/README.md",
+        "docs/governance/architecture-decision-records.md"
+      ],
+      "external_approvals": [
+        "Confirm ADP expansion, if any",
+        "Confirm RSL architecture authority and delegated approval roles",
+        "Approve the ADP standards governance charter and designate a steward"
+      ],
+      "not_claimed": [
+        "ADP acronym expansion",
+        "Institutional acceptance",
+        "Named authority or steward"
+      ]
+    },
+    {
+      "id": "G-05",
+      "title": "Platform architecture threat assessment",
+      "status": "architecture_assessment_complete_deployment_validation_pending",
+      "evidence": [
+        "docs/security/platform-architecture-threat-assessment.md",
+        "docs/security/threat-control-verification-matrix.md",
+        "docs/security/security-boundaries.md",
+        "docs/security/identity-and-authorization-contract.md"
+      ],
+      "external_approvals": [
+        "Provide deployed product/service scope, topology, and actual data flows",
+        "Identify control owners and incident-response ownership",
+        "Execute product/environment-specific verification and record residual-risk acceptance"
+      ],
+      "not_claimed": [
+        "Production deployment assessment",
+        "Penetration testing",
+        "Implemented security controls",
+        "Security certification"
+      ]
+    },
+    {
+      "id": "G-09",
+      "title": "Intellectual property and public publication terms",
+      "status": "policy_documented_rights_holder_and_legal_approval_pending",
+      "evidence": [
+        "docs/legal/intellectual-property-and-publication-policy.md",
+        "docs/legal/third-party-materials-register.md",
+        "COPYRIGHT.md",
+        "TRADEMARKS.md",
+        "License",
+        "CONTRIBUTING.md"
+      ],
+      "external_approvals": [
+        "Verify rights ownership and chain of title",
+        "Approve RSL-PL 1.1 and public-access/forking terms with qualified legal review",
+        "Select contributor rights mechanism",
+        "Verify trademark ownership/registration and governing law",
+        "Complete third-party materials license compatibility review"
+      ],
+      "not_claimed": [
+        "Legal enforceability",
+        "Verified ownership of every asset",
+        "Trademark registration",
+        "Complete third-party license audit",
+        "Contributor copyright assignment"
+      ]
+    }
+  ]
+}

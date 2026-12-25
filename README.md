@@ -1,4 +1,4 @@
-[![Documentation Validation](https://github.com/RobertSoftwareLabsCompany/PRSL-AI_Ecosytem_Platform_System/actions/workflows/docs-validation.yml/badge.svg)](https://github.com/RobertSoftwareLabsCompany/PRSL-AI_Ecosytem_Platform_System/actions/workflows/docs-validation.yml)
+ [![Documentation Validation](https://github.com/RobertSoftwareLabsCompany/PRSL-AI_Ecosytem_Platform_System/actions/workflows/docs-validation.yml/badge.svg)](https://github.com/RobertSoftwareLabsCompany/PRSL-AI_Ecosytem_Platform_System/actions/workflows/docs-validation.yml)
 
 # PRSL-AI Ecosystem Platform
 
@@ -109,25 +109,19 @@ Components have clear responsibilities and documented interfaces. Independent sy
 
 ## Documentation
 
-Start with the [documentation index](docs/README.md). Run the [Documentation Validation workflow](.github/workflows/docs-validation.yml) to verify internal Markdown links, heading anchors, and JSON Schema document structure. The [documentation governance and source-of-truth policy](docs/governance/documentation-governance-and-source-of-truth.md) defines how Notion and GitHub stay aligned. The [Notion architecture hub](https://app.notion.com/p/441724bfc15d8120930cc3bceb832097) holds architecture knowledge and governance records. The [documentation gap register](docs/governance/documentation-gap-register.md) identifies unresolved specifications and the evidence required to close them.
+Start with the [documentation index](docs/README.md). Run the [Documentation Validation workflow](.github/workflows/docs-validation.yml) to verify internal Markdown links, heading anchors, JSON Schema structure, and the assurance register. The [documentation governance and source-of-truth policy](docs/governance/documentation-governance-and-source-of-truth.md) defines how Notion and GitHub stay aligned. The [Notion architecture hub](https://app.notion.com/p/441724bfc15d8120930cc3bceb832097) holds architecture knowledge and governance records. The [documentation gap register](docs/governance/documentation-gap-register.md) identifies unresolved specifications and the evidence required to close them.
 
 | Area | Document |
 |---|---|
-| Ecosystem architecture | [Canonical entities and relationships](docs/architecture/ecosystem-architecture.md) |
-| Platform boundaries | [Platform ownership and product independence](docs/architecture/platform-boundaries.md) |
-| Dependency rules | [Ownership and dependency direction](docs/architecture/dependency-rules.md) |
-| Component catalog | [Platform responsibility catalog](docs/architecture/component-catalog.md) |
-| Governance | [Constitutional principles](docs/governance/constitutional-principles.md) |
-| Governance | [Decision and implementation status](docs/governance/decision-status.md) |
-| Governance | [Architecture Decision Records](docs/governance/architecture-decision-records.md) |
+| Architecture | [Ecosystem architecture](docs/architecture/ecosystem-architecture.md) |
+| Governance | [ADP Standards Governance Charter](docs/standards/adp-standards-governance.md) |
+| Governance | [Assurance Register](docs/governance/assurance-register.json) |
 | Governance | [Documentation gap register](docs/governance/documentation-gap-register.md) |
-| Standards | [ADP and standards entry point](docs/standards/README.md) |
 | Standards | [Domain Registry](docs/standards/domain-registry.md) |
-| Standards | [Canonical terminology](docs/standards/terminology.md) |
-| Integration | [Integration contracts](docs/integration/integration-contracts.md) |
-| Integration | [Contract template](docs/integration/contract-template.md) |
-| Security | [Security boundaries](docs/security/security-boundaries.md) |
-| Security | [Threat modeling baseline](docs/security/threat-model.md) |
+| Security | [Platform Architecture Threat Assessment](docs/security/platform-architecture-threat-assessment.md) |
+| Security | [Threat Control Verification Matrix](docs/security/threat-control-verification-matrix.md) |
+| Legal / IP | [Intellectual Property and Publication Policy](docs/legal/intellectual-property-and-publication-policy.md) |
+| Legal / IP | [Third-Party Materials Register](docs/legal/third-party-materials-register.md) |
 
 ## Repository operation
 
@@ -155,11 +149,9 @@ This repository is publicly accessible under the **Robert Software Labs Propriet
 
 Public accessibility does not grant unrestricted permission to reproduce, modify, redistribute, sublicense, or commercially exploit protected materials. Third-party components remain subject to their respective licenses.
 
-See [License](License) for the complete terms.
+See [License](License), [Copyright Notice](COPYRIGHT.md), [Trademark Notice](TRADEMARKS.md), and the [Intellectual Property and Public Publication Policy](docs/legal/intellectual-property-and-publication-policy.md) for the stated terms and outstanding verification requirements.
 
 ---
 
 **Robert Software Labs**  
 *Human First. Privacy By Default. Technology Adapters.*
-
-Copyright © 2026 Robert Software Labs. All Rights Reserved.
