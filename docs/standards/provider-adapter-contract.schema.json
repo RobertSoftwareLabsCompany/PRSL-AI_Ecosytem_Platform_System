@@ -1,19 +1,20 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.robertsoftwarelabs.example/prsl-ai/provider-adapter-contract/1.0.0",
-  "title": "RSL Provider Adapter Contract Descriptor",
-  "description": "Proposed metadata contract for a replaceable provider adapter. This descriptor does not grant authorization.",
+  "$id": "https://schemas.robertsoftwarelabs.example/prsl-ai/replaceable-adapter-contract/1.1.0",
+  "title": "RSL Replaceable Adapter Contract Descriptor",
+  "description": "Proposed implementation-neutral descriptor for AI, non-AI, hybrid, and provider-backed adapters. It contains no model identifier or secret value and does not grant authorization.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "schemaVersion",
     "adapterId",
-    "capabilityId",
+    "capabilityIds",
     "contractVersion",
     "status",
     "ownerSystem",
-    "provider",
-    "operations",
+    "implementationKind",
+    "implementationFeatures",
+    "providerDependency",
     "dataAccess",
     "authorization",
     "credentials",
@@ -22,16 +23,21 @@
     "failureBehavior"
   ],
   "properties": {
-    "schemaVersion": { "const": "1.0.0" },
+    "schemaVersion": { "const": "1.1.0" },
     "adapterId": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)+$",
       "maxLength": 160
     },
-    "capabilityId": {
-      "type": "string",
-      "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)+$",
-      "maxLength": 160
+    "capabilityIds": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)*$",
+        "maxLength": 160
+      }
     },
     "contractVersion": {
       "type": "string",
@@ -39,21 +45,44 @@
     },
     "status": { "enum": ["proposed", "active", "deprecated", "retired"] },
     "ownerSystem": { "type": "string", "minLength": 2, "maxLength": 160 },
-    "provider": {
+    "implementationKind": {
+      "enum": ["deterministic", "non-ai", "ai", "hybrid"]
+    },
+    "implementationFeatures": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["providerId", "providerName"],
+      "required": ["modalities", "streaming", "structuredOutput", "cancellation"],
       "properties": {
-        "providerId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,127}$" },
-        "providerName": { "type": "string", "minLength": 1, "maxLength": 120 },
-        "service": { "type": "string", "maxLength": 120 }
+        "modalities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["text", "image", "audio", "video", "structured-data", "other"]
+          }
+        },
+        "streaming": { "type": "boolean" },
+        "structuredOutput": { "type": "boolean" },
+        "cancellation": { "type": "boolean" },
+        "toolInvocation": { "type": "boolean" },
+        "offlineExecution": { "type": "boolean" },
+        "tokenAccounting": {
+          "enum": ["unavailable", "estimated", "measured", "not-applicable"]
+        }
       }
     },
-    "operations": {
-      "type": "array",
-      "minItems": 1,
-      "uniqueItems": true,
-      "items": { "type": "string", "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)*$", "maxLength": 160 }
+    "providerDependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "providerReference"],
+      "properties": {
+        "kind": { "enum": ["none", "local-resource", "external-provider", "hybrid"] },
+        "providerReference": {
+          "type": ["string", "null"],
+          "maxLength": 160,
+          "description": "Opaque provider-resource reference for adapter/composition use; never a domain contract or authorization grant."
+        }
+      }
     },
     "dataAccess": {
       "type": "object",
