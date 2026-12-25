@@ -86,6 +86,7 @@ export class CapabilityResolver {
         if (!includesKind(invocation.profile.allowedImplementationKinds, descriptor.implementationKind)) return false;
         if (!includesKind(authorization.allowedImplementationKinds, descriptor.implementationKind)) return false;
         if (!supportsFeatures(descriptor.features, invocation.profile.requiredFeatures)) return false;
+        if (invocation.signal && !descriptor.features.cancellation) return false;
         if (invocation.profile.offlineOnly && (descriptor.networkRequired || !descriptor.features.offlineExecution)) return false;
         if (descriptor.networkRequired && !authorization.networkAllowed) return false;
         if (descriptor.locality !== "local" && !authorization.remoteProcessingAllowed) return false;
@@ -121,6 +122,10 @@ export class CapabilityResolver {
       }
       if (error instanceof CapabilityError) throw error;
       throw new CapabilityError("execution_failed", "The selected implementation failed.", { cause: error });
+    }
+
+    if (invocation.signal?.aborted) {
+      throw new CapabilityError("execution_cancelled", "The operation was cancelled during execution.");
     }
 
     if (!definition.validateOutput(output)) {
