@@ -6,6 +6,7 @@ This directory contains the architectural, governance, standards, integration, s
 
 | Area | Purpose | Entry point |
 |---|---|---|
+| Institutional | Historical origins, institutional identity, and human-centered foundation | [History and Institutional Foundation](institutional/history-and-institutional-foundation.md) |
 | Architecture | Ecosystem structure, responsibilities, and system boundaries | [Ecosystem Architecture](architecture/ecosystem-architecture.md) |
 | Architecture | Platform ownership and product independence | [Platform Boundaries](architecture/platform-boundaries.md) |
 | Architecture | Dependency direction and ownership rules | [Dependency Rules](architecture/dependency-rules.md) |
