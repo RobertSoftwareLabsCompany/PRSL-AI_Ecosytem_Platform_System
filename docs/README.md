@@ -47,6 +47,17 @@ A confirmed architectural direction is not evidence that a corresponding softwar
 
 The [Notion Architecture, Standards & Domain Registry hub](https://app.notion.com/p/441724bfc15d8120930cc3bceb832097) is the governance and architecture knowledge entry point. This repository remains the version-controlled technical source for its platform specifications, contracts, and implementation evidence. The [source-of-truth policy](governance/documentation-governance-and-source-of-truth.md) defines how records are synchronized and how conflicts are resolved.
 
+## Automated validation
+
+Run locally from the repository root:
+
+~~~bash
+python3 -m unittest discover -s tests -v
+python3 scripts/validate_docs.py
+~~~
+
+GitHub Actions runs the same checks on pushes, pull requests, and manual dispatch. See [Documentation Validation](../.github/workflows/docs-validation.yml). The checks validate Markdown paths/anchors and JSON Schema document structure; they do not execute product builds or certify JSON Schema instance conformance.
+
 ## Scope
 
 This repository is the public architectural and technical source for the PRSL-AI Ecosystem Platform and its documented ecosystem relationships.
