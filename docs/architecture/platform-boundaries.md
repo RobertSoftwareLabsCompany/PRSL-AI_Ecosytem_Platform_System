@@ -51,7 +51,11 @@ External providers, services, models, and accounts are replaceable resources, no
 
 The platform must not make a particular provider, vendor, account, cloud, or external service a universal architectural prerequisite.
 
-A provider adapter does not gain authority over the identity, policies, memory, or lifecycle of the system using it.\n\n## 5. iRiel independence\n\niRiel AI retains ownership of its personal identity, memory, continuity, local state, product runtime, and internal orchestration. The platform may provide applicable shared foundations only through documented and authorized contracts. Agent PRSL-AI is not a mandatory intermediary for iRiel. Basic iRiel functionality must not require account creation or an external provider connection.\n\nThe following section numbers are intentionally shifted below.
+A provider adapter does not gain authority over the identity, policies, memory, or lifecycle of the system using it.
+
+## 5. iRiel independence
+
+iRiel AI retains ownership of its personal identity, memory, continuity, local state, product runtime, and internal orchestration. The platform may provide applicable shared foundations only through documented and authorized contracts. Agent PRSL-AI is not a mandatory intermediary for iRiel. Basic iRiel functionality must not require account creation or an external provider connection.
 
 ## 6. Integration conditions
 
