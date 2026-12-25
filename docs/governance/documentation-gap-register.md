@@ -44,28 +44,30 @@ It tracks documentation and architecture-specification readiness. It does not cl
 ### G-02 — Platform Core specification
 
 - **Priority:** Critical
-- **Status:** Open — specification
-- **Gap:** Platform Core is named as a platform responsibility, but its exact scope, components, interfaces, lifecycle, and non-goals are not yet a complete testable specification.
-- **Required action:** Define the Platform Core boundary, responsibilities, public contracts, dependency rules, failure behavior, and acceptance criteria.
-- **Closure evidence:** Approved specification, component/interface catalog, dependency view, and traceable acceptance criteria.
-- **Do not do:** Treat the term or architecture diagram as evidence of an executable Core.
+- **Status:** Partially addressed — proposal published; approval and implementation remain open
+- **Gap addressed:** A bounded Core proposal now defines responsibilities, exclusions, logical interfaces, lifecycle states, failure behavior, privacy/security requirements, and ten acceptance criteria.
+- **Artifact:** [Platform Core Specification](../architecture/platform-core-specification.md)
+- **Remaining action:** Obtain explicit architecture approval, select the initial runtime form and descriptor contract, then implement the Core in its designated software repository.
+- **Closure evidence:** Accepted ADR/specification, executable implementation, contract tests, and runtime validation.
+- **Do not do:** Treat the proposal as an implemented Core.
 
 ### G-03 — Domain Registry specification
 
 - **Priority:** High
-- **Status:** Open — specification
-- **Gap:** Registry identifier format, record schema, ownership fields, lifecycle, validation, publication, and compatibility are unresolved.
-- **Required action:** Specify the canonical record model and registry governance.
-- **Closure evidence:** Accepted schema, sample records, validation rules, versioning policy, and conformance tests.
+- **Status:** Partially addressed — proposal and schema published; governance approval remains open
+- **Gap addressed:** A versioned record proposal and JSON Schema now define identifiers, ownership, lifecycle, dependencies, data classifications, contract references, and source metadata.
+- **Artifacts:** [Registry specification](../standards/domain-registry-specification.md) and [JSON Schema](../standards/domain-registry.schema.json).
+- **Remaining action:** Assign a registry steward, approve namespace/publication rules, add approved records, and execute schema conformance tests with a JSON Schema validator.
+- **Closure evidence:** Accepted ADR, approved schema, populated reviewed registry, and passing conformance tests.
 
 ### G-04 — Identity, authentication, authorization, and policy boundaries
 
 - **Priority:** Critical
-- **Status:** Open — specification
-- **Gap:** Security principles are documented, but no complete platform-level identity/authentication protocol, authorization model, permission representation, or policy enforcement contract is established here.
-- **Required action:** Define which system owns each identity and authorization decision, the trust model, permission scope, revocation, expiry, and failure behavior.
-- **Closure evidence:** Approved security specifications and positive/negative authorization test cases.
-- **Boundary constraint:** Do not make Agent PRSL-AI, an external provider, or a central account a universal prerequisite for independent product operation.
+- **Status:** Partially addressed — logical contract proposed; protocol approval and implementation remain open
+- **Gap addressed:** A provider-neutral contract defines principal ownership, request/decision fields, default-deny enforcement, audience/resource binding, revocation, failure behavior, and negative conformance cases.
+- **Artifact:** [Identity and Authorization Contract](../security/identity-and-authorization-contract.md).
+- **Remaining action:** Complete threat modeling, select protocol/token/key custody only with explicit approval, implement enforcement, and execute positive/negative tests.
+- **Boundary constraint:** Agent PRSL-AI, an external provider, or a central account must not become a universal prerequisite.
 
 ### G-05 — Product-specific threat assessments and security evidence
 
@@ -78,10 +80,11 @@ It tracks documentation and architecture-specification readiness. It does not cl
 ### G-06 — Accessibility and inclusion conformance criteria
 
 - **Priority:** High
-- **Status:** Open — specification
-- **Gap:** Accessibility and inclusion are constitutional invariants, but this repository does not yet define measurable conformance criteria, supported interaction expectations, testing methods, or evidence requirements.
-- **Required action:** Define applicable accessibility standards, product-neutral platform requirements, review checkpoints, and test evidence.
-- **Closure evidence:** Approved accessibility standard, requirement-to-test mapping, and documented conformance results. Do not assume a specific legal or technical standard without an explicit scope decision.
+- **Status:** Partially addressed — measurable baseline proposed; approval and product testing remain open
+- **Gap addressed:** A measurable baseline proposes WCAG 2.2 AA for applicable web content and defines keyboard, screen-reader, contrast, reflow, form, privacy, and manual verification criteria.
+- **Artifact:** [Accessibility and Inclusion Conformance](../standards/accessibility-and-inclusion-conformance.md).
+- **Remaining action:** Approve the web baseline, define native/non-web mappings, assign reviewer/exception authority, and test actual product workflows.
+- **Closure evidence:** Approved standard, mapped requirements, environment-specific test records, and disposition of critical findings.
 
 ### G-07 — Repository contribution and vulnerability reporting operations
 
@@ -95,10 +98,12 @@ It tracks documentation and architecture-specification readiness. It does not cl
 ### G-08 — Automated documentation validation
 
 - **Priority:** Medium
-- **Status:** Open — implementation
-- **Gap:** Link and terminology checks have been performed manually, but no CI workflow has been verified that enforces Markdown link integrity, formatting, or documentation consistency on every change.
-- **Required action:** Add a lightweight GitHub Actions workflow with pinned actions and deterministic checks.
-- **Closure evidence:** Workflow file, pinned action references, successful run on the default branch, and documented local reproduction command.
+- **Status:** Implemented — CI run evidence pending
+- **Gap addressed:** Added a dependency-free Markdown link/anchor and JSON Schema document validator, five unit tests, and a GitHub Actions workflow triggered by push, pull request, and manual dispatch.
+- **Artifacts:** `scripts/validate_docs.py`, `tests/test_validate_docs.py`, `.github/workflows/docs-validation.yml`.
+- **Action pin:** `actions/checkout` is pinned to full commit SHA `11bd71901bbe5b1630ceea73d27597364c9af683` (v4.2.2); direct dependency pin checker reports one full SHA and zero unresolved references.
+- **Local reproduction:** `python3 -m unittest discover -s tests -v` and `python3 scripts/validate_docs.py`.
+- **Remaining action:** Verify a successful GitHub Actions run on the default branch before marking the CI gate validated.
 
 ### G-09 — License and public-repository terms review
 
