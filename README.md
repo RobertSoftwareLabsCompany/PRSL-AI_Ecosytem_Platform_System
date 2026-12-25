@@ -55,7 +55,7 @@ This is a logical architecture, not a deployment diagram. It does not claim that
 - **Agent PRSL-AI** is an independent agent and is not the Platform Core or a prerequisite for platform operation.
 - **iRiel AI** is an independent personal intelligence environment. It may share applicable foundations and contracts while retaining its own identity, personal state, runtime, tests, and release lifecycle.
 - **iApps** belong to the iRiel experience.
-- **i.F.Ms** identify the foundation-model domain within the iRiel architecture.
+- **i.F.Ms** identify the foundation-model domain within the iRiel architecture.\n- **Maestro Resonance** belongs to iRiel's product-specific intelligence orchestration architecture; it is not a PRSL-AI Platform Core component.
 
 Independent systems interoperate through explicit interfaces and authorized contracts. Integration does not merge their identities or internal product logic.
 
@@ -71,7 +71,7 @@ The PRSL-AI Ecosystem Platform provides the architectural foundations for:
 - Platform-level security boundaries.
 - Architectural versioning and evolution.
 
-The platform does not own the internal product logic, identity, personal state, or lifecycle of independent products that integrate with it.
+The platform does not own the internal product logic, identity, personal state, or lifecycle of independent products that integrate with it. Product-specific orchestration such as iRiel's Maestro Resonance remains within the product boundary.
 
 ## Constitutional principles
 
@@ -111,13 +111,13 @@ The [documentation index](docs/README.md) organizes the current architectural an
 | Area | Document |
 |---|---|
 | Ecosystem architecture | [Canonical entities and relationships](docs/architecture/ecosystem-architecture.md) |
-| Platform boundaries | [Platform ownership and product independence](docs/architecture/platform-boundaries.md) |
+| Platform boundaries | [Platform ownership and product independence](docs/architecture/platform-boundaries.md) |\n| Dependency rules | [Ownership and dependency direction](docs/architecture/dependency-rules.md) |\n| Component catalog | [Platform responsibility catalog](docs/architecture/component-catalog.md) |
 | Governance | [Constitutional principles](docs/governance/constitutional-principles.md) |
-| Governance | [Decision and implementation status](docs/governance/decision-status.md) |
+| Governance | [Decision and implementation status](docs/governance/decision-status.md) |\n| Governance | [Architecture Decision Records](docs/governance/architecture-decision-records.md) |
 | Standards | [ADP and standards entry point](docs/standards/README.md) |
-| Standards | [Domain Registry](docs/standards/domain-registry.md) |
-| Integration | [Integration contracts](docs/integration/integration-contracts.md) |
-| Security | [Security boundaries](docs/security/security-boundaries.md) |
+| Standards | [Domain Registry](docs/standards/domain-registry.md) |\n| Standards | [Canonical terminology](docs/standards/terminology.md) |
+| Integration | [Integration contracts](docs/integration/integration-contracts.md) |\n| Integration | [Contract template](docs/integration/contract-template.md) |
+| Security | [Security boundaries](docs/security/security-boundaries.md) |\n| Security | [Threat modeling baseline](docs/security/threat-model.md) |
 
 ## Evidence and implementation status
 
