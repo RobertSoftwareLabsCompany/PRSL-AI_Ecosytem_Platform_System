@@ -54,7 +54,7 @@ Each ADR must include:
 
 Create new records under `docs/governance/decisions/` using the filename pattern `ADR-NNNN-short-title.md`.
 
-~~~markdown
+\`\`\`markdown
 # ADR-NNNN: Title
 
 - Status: Proposed
