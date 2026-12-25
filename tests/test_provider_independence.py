@@ -17,7 +17,7 @@ class ProviderIndependenceArtifactTests(unittest.TestCase):
             "Human First. Privacy By Default. Technology Adapters.",
             "Discovery, registration, connectivity",
             "provider-exit procedure",
-            "automatic provider fallback",
+            "Automatic provider fallback",
             "iRiel AI remains an independent Personal Intelligence Environment",
         )
         for phrase in required_phrases:
