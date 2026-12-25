@@ -64,7 +64,7 @@ Examples documented at the product-description level include iProfile, iMemory, 
 
 iRiel Foundation Models: the domain for foundation models and associated intelligence capabilities within the iRiel architecture.
 
-i.F.Ms are not a generic application category.
+i.F.Ms are not a generic application category.\n\n### iRiel orchestration boundary\n\nMaestro Resonance is part of iRiel's product-specific intelligence orchestration architecture. It is not a PRSL-AI Platform Core component. The platform may interoperate with iRiel through an explicit contract, but it does not take ownership of iRiel's internal orchestration, personal state, or intelligence runtime.
 
 ## 3. Logical architecture
 
@@ -121,4 +121,4 @@ The current architecture does not establish:
 
 ## 7. Status
 
-The entity definitions and separation of responsibilities in this document are confirmed architectural direction. Detailed component specifications, executable contracts, and implementation status must be tracked separately.
+The entity definitions and separation of responsibilities in this document are confirmed architectural direction. Detailed component specifications, executable contracts, and implementation status must be tracked separately. See [Dependency Rules](dependency-rules.md) and the [Component Catalog](component-catalog.md) for additional boundaries and status.
