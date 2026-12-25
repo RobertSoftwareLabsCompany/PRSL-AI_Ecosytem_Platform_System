@@ -102,7 +102,7 @@ test("resolver returns normalized network and remote-processing policy failures"
   };
   const resolver = new CapabilityResolver([textSummaryDefinition], [remoteAdapter]);
   await assert.rejects(
-    resolver.execute(invocation()),
+    resolver.execute(invocation({ profile: { offlineOnly: false } })),
     (error: unknown) => error instanceof CapabilityError && error.code === "network_not_authorized",
   );
   await assert.rejects(
