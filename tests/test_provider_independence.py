@@ -15,7 +15,7 @@ class AIAndProviderIndependenceArtifactTests(unittest.TestCase):
         required_phrases = (
             "AI-Agnostic",
             "Provider-Agnostic",
-            "capability-first",
+            "Capability-first design",
             "model family",
             "deterministic",
             "non-AI",
