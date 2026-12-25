@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.robertsoftwarelabs.example/prsl-ai/provider-adapter-contract/1.0.0",
+  "title": "RSL Provider Adapter Contract Descriptor",
+  "description": "Proposed metadata contract for a replaceable provider adapter. This descriptor does not grant authorization.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "adapterId",
+    "capabilityId",
+    "contractVersion",
+    "status",
+    "ownerSystem",
+    "provider",
+    "operations",
+    "dataAccess",
+    "authorization",
+    "credentials",
+    "network",
+    "portability",
+    "failureBehavior"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "adapterId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)+$",
+      "maxLength": 160
+    },
+    "capabilityId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)+$",
+      "maxLength": 160
+    },
+    "contractVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "status": { "enum": ["proposed", "active", "deprecated", "retired"] },
+    "ownerSystem": { "type": "string", "minLength": 2, "maxLength": 160 },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["providerId", "providerName"],
+      "properties": {
+        "providerId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,127}$" },
+        "providerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "service": { "type": "string", "maxLength": 120 }
+      }
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)*$", "maxLength": 160 }
+    },
+    "dataAccess": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["purpose", "categories", "classification", "retention"],
+      "properties": {
+        "purpose": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 120 }
+        },
+        "classification": { "enum": ["public", "internal", "confidential", "restricted"] },
+        "retention": { "type": "string", "minLength": 1, "maxLength": 500 }
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decisionAuthority", "consentRequired"],
+      "properties": {
+        "decisionAuthority": { "enum": ["consuming-system", "resource-owner"] },
+        "consentRequired": { "type": "boolean" }
+      }
+    },
+    "credentials": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "secretReferences"],
+      "properties": {
+        "mode": { "enum": ["none", "opaque-secret-reference", "external-session"] },
+        "secretReferences": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:/-]{1,255}$" }
+        }
+      }
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "offlineBehavior", "egressPolicy"],
+      "properties": {
+        "required": { "type": "boolean" },
+        "offlineBehavior": { "enum": ["continue", "degrade", "fail-closed"] },
+        "egressPolicy": { "type": "string", "minLength": 1, "maxLength": 500 }
+      }
+    },
+    "portability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["exportSupported", "importSupported", "formats", "exitProcedure"],
+      "properties": {
+        "exportSupported": { "type": "boolean" },
+        "importSupported": { "type": "boolean" },
+        "formats": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 80 }
+        },
+        "exitProcedure": { "type": "string", "minLength": 1, "maxLength": 2000 }
+      }
+    },
+    "failureBehavior": {
+      "enum": ["fail-closed", "degraded"]
+    }
+  }
+}
