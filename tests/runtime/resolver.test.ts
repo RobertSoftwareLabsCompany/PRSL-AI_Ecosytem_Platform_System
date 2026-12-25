@@ -124,6 +124,22 @@ test("resolver rejects invalid adapter output", async () => {
   );
 });
 
+test("resolver normalizes adapter exceptions without exposing raw details", async () => {
+  const localAdapter = new DeterministicTextSummaryAdapter();
+  const failingAdapter = {
+    descriptor: { ...localAdapter.descriptor, adapterId: "test.failing.adapter", priority: 100 },
+    async execute() { throw new Error("sensitive provider response and credential material"); },
+  };
+  const resolver = new CapabilityResolver([textSummaryDefinition], [failingAdapter]);
+  await assert.rejects(
+    resolver.execute(invocation()),
+    (error: unknown) => error instanceof CapabilityError &&
+      error.code === "execution_failed" &&
+      error.message === "The selected implementation failed." &&
+      !("cause" in error),
+  );
+});
+
 test("resolver rejects pre-cancelled invocations", async () => {
   const controller = new AbortController();
   controller.abort();
