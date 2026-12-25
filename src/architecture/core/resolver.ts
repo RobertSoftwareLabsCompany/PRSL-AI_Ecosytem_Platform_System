@@ -136,10 +136,9 @@ export class CapabilityResolver {
       });
     } catch (error) {
       if (invocation.signal?.aborted) {
-        throw new CapabilityError("execution_cancelled", "The operation was cancelled.", { cause: error });
+        throw new CapabilityError("execution_cancelled", "The operation was cancelled.");
       }
-      if (error instanceof CapabilityError) throw error;
-      throw new CapabilityError("execution_failed", "The selected implementation failed.", { cause: error });
+      throw new CapabilityError("execution_failed", "The selected implementation failed.");
     }
 
     if (invocation.signal?.aborted) {
