@@ -33,13 +33,14 @@ jobs:
   runtime:
     name: TypeScript capability runtime
     runs-on: ubuntu-22.04
-    container: node:22-bookworm
     timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+      - name: Verify Node runtime
+        run: node --version
       - name: Install pinned development dependencies
         run: npm install --ignore-scripts --no-audit --no-fund
       - name: Type-check capability runtime
