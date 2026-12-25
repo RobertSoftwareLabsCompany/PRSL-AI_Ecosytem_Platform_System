@@ -14,6 +14,8 @@ The exact expansion of ADP, its document taxonomy, normative lifecycle, and mach
 ## Current documentation
 
 - [Domain Registry](domain-registry.md) — confirmed purpose, boundaries, and specification gaps.
+- [Canonical Terminology](terminology.md) — controlled names and architectural vocabulary.
+- [Architecture Decision Records](../governance/architecture-decision-records.md) — approval lifecycle for changes that affect normative architecture.
 
 ## Standardization rule
 
