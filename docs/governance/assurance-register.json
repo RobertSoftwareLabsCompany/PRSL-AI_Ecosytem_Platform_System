@@ -73,7 +73,7 @@
     },
     {
       "id": "G-10",
-      "title": "Provider independence conformance",
+      "title": "AI and provider independence conformance",
       "status": "specified_external_approval_and_runtime_implementation_pending",
       "evidence": [
         "docs/standards/provider-independence-standard.md",
@@ -82,14 +82,15 @@
         "tests/test_provider_independence.py"
       ],
       "external_approvals": [
-        "Approve the provider independence standard and ADR",
+        "Approve the AI-agnostic and provider-agnostic architecture standard and ADR",
         "Designate the standards steward and exception authority"
       ],
       "not_claimed": [
-        "Production provider adapters",
-        "Runtime provider replacement",
+        "Production capability resolver",
+        "Production AI or provider adapters",
+        "Runtime implementation replacement",
         "Automated full JSON Schema instance validation",
-        "Deployment-level cloud independence"
+        "Deployment-level AI and cloud independence"
       ]
     }
   ]
