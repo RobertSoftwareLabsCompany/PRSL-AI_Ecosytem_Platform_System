@@ -33,7 +33,9 @@ function supportsFeatures(
       if (!Array.isArray(value) || !value.every((item) => available.modalities.includes(item as Modality))) {
         return false;
       }
-    } else if (typeof value === "boolean" && available[key as keyof CapabilityFeatures] !== value) {
+    } else if (BOOLEAN_FEATURES.includes(key as (typeof BOOLEAN_FEATURES)[number])) {
+      if (typeof value !== "boolean" || available[key as keyof CapabilityFeatures] !== value) return false;
+    } else {
       return false;
     }
   }
@@ -48,7 +50,7 @@ function includesKind(
 }
 
 function snapshotDefinition(definition: AnyDefinition): AnyDefinition {
-  if (
+  if (!definition ||
     typeof definition.id !== "string" || !definition.id.trim() ||
     typeof definition.contractVersion !== "string" || !definition.contractVersion.trim() ||
     typeof definition.validateInput !== "function" ||
@@ -61,6 +63,9 @@ function snapshotDefinition(definition: AnyDefinition): AnyDefinition {
 }
 
 function snapshotAdapter(adapter: AnyAdapter): AnyAdapter {
+  if (!adapter || typeof adapter.execute !== "function") {
+    throw new Error("Invalid capability adapter.");
+  }
   const descriptor = adapter.descriptor;
   if (
     !descriptor ||
