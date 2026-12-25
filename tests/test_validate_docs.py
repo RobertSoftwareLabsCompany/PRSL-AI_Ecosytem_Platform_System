@@ -28,6 +28,13 @@ class DocumentationValidationTests(unittest.TestCase):
             (root / "detail.md").write_text("# Existing Heading\n", encoding="utf-8")
             self.assertIn("missing anchor", validate(root)[0])
 
+    def test_schema_requires_declared_properties(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            schema = {"$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "required": ["missing"], "properties": {}}
+            (root / "record.schema.json").write_text(__import__("json").dumps(schema), encoding="utf-8")
+            self.assertIn("required fields missing", validate(root)[0])
+
     def test_invalid_schema_json(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
