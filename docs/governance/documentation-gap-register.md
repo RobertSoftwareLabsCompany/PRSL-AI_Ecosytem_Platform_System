@@ -35,11 +35,12 @@ It tracks documentation and architecture-specification readiness. It does not cl
 ### G-01 — ADP standards authority
 
 - **Priority:** Critical
-- **Status:** Open — decision required
-- **Gap:** The canonical expansion of ADP, its authority, document taxonomy, normative lifecycle, and relationship to other standards have not been verified in this repository.
-- **Required action:** Obtain the authoritative ADP definition and approved source material from the responsible architecture owner.
-- **Closure evidence:** An accepted ADR or authoritative source reference, canonical terminology entry, standards index, and versioned normative structure.
-- **Do not do:** Invent an expansion or publish an assumed standards hierarchy.
+- **Status:** Blocked — authoritative definition and approval required
+- **Gap:** The canonical expansion of ADP, its authority, document taxonomy, normative lifecycle, and relationship to other standards are not established by verifiable source material.
+- **Work completed:** The standards index explicitly records the unknowns and separates principles, requirements, contracts, registry records, implementation guidance, and conformance evidence without inventing an ADP expansion.
+- **Required action:** The RSL architecture authority must provide/confirm the exact ADP definition, authority, document taxonomy, and approval lifecycle.
+- **Closure evidence:** Explicit accepted decision, canonical terminology entry, standards index, and versioned normative structure.
+- **Do not do:** Guess the expansion or publish an assumed hierarchy.
 
 ### G-02 — Platform Core specification
 
@@ -72,10 +73,11 @@ It tracks documentation and architecture-specification readiness. It does not cl
 ### G-05 — Product-specific threat assessments and security evidence
 
 - **Priority:** High
-- **Status:** Open — validation
-- **Gap:** A platform threat-modeling baseline exists, but there is no evidence here of completed threat assessments for deployed products, reviewed controls, security test runs, incident-response ownership, or certification.
-- **Required action:** Conduct scoped threat assessments for actual deployment and data flows; assign control owners and record residual risks.
-- **Closure evidence:** Dated threat model, reviewed trust-boundary/data-flow diagrams, control mapping, test results, residual-risk decisions, and incident-response ownership.
+- **Status:** Blocked — deployment scope and operational evidence required
+- **Gap:** The repository provides no deployed product topology, data-flow inventory, control owners, or environment evidence from which a product-specific threat assessment can be truthfully completed.
+- **Work completed:** Threat-modeling baseline and proposed identity/authorization boundary contract are documented; no vulnerabilities or deployed controls are inferred.
+- **Required action:** Identify the in-scope deployed system(s), environments, data flows, trust boundaries, security owners, and incident-response process; then conduct a scoped review.
+- **Closure evidence:** Dated threat model, reviewed data-flow diagrams, control mapping, executed test results, residual-risk decisions, and named response ownership.
 
 ### G-06 — Accessibility and inclusion conformance criteria
 
@@ -89,10 +91,10 @@ It tracks documentation and architecture-specification readiness. It does not cl
 ### G-07 — Repository contribution and vulnerability reporting operations
 
 - **Priority:** High
-- **Status:** Closed — documentation baseline
-- **Gap addressed:** A contributor workflow and repository-level vulnerability reporting policy are now documented.
-- **Required action after publication:** Confirm that the organization has an actively monitored private reporting channel and assigned maintainers.
-- **Closure evidence for operations:** Verified reporting route, responsible role, response expectations, and periodic review record.
+- **Status:** Partially addressed — policies published; operational ownership unverified
+- **Gap addressed:** CONTRIBUTING.md and SECURITY.md provide contribution and vulnerability-reporting procedures.
+- **Remaining action:** Confirm GitHub private vulnerability reporting is enabled or publish a verified private reporting channel; assign maintainers and response ownership.
+- **Closure evidence:** Verified reporting route, responsible role, response expectations, monitoring evidence, and periodic review record.
 - **Important:** Policy documents alone do not prove that a reporting channel is enabled or monitored.
 
 ### G-08 — Automated documentation validation
@@ -108,11 +110,12 @@ It tracks documentation and architecture-specification readiness. It does not cl
 ### G-09 — License and public-repository terms review
 
 - **Priority:** High
-- **Status:** Open — decision required
-- **Gap:** The repository uses a custom proprietary license while remaining publicly accessible. The interaction between the license text, GitHub public-repository terms, permitted viewing/forking, third-party materials, and contribution rights requires explicit legal review.
-- **Required action:** Have the rights holder or qualified counsel review the license and publication model; define contribution terms and a verified contact channel.
+- **Status:** Blocked — rights-holder/legal approval required
+- **Gap:** The custom proprietary license and public repository publication model require a rights-holder or qualified counsel review of platform terms, permitted viewing/forking, third-party materials, and contribution rights.
+- **Work completed:** The conflict is recorded; no legal conclusion or enforceability claim is made.
+- **Required action:** Obtain legal review, confirm rights ownership and intended public access model, and approve license/contribution terms.
 - **Closure evidence:** Approved license text, documented publication/permission model, contribution terms, and legal approval record.
-- **Do not do:** Treat a custom license identifier as proof of enforceability or compatibility with every repository use.
+- **Do not do:** Treat a custom license identifier as proof of enforceability or compatibility.
 
 ## 5. Explicit non-claims
 
