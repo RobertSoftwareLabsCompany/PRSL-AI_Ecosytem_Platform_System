@@ -107,7 +107,7 @@ Components have clear responsibilities and documented interfaces. Independent sy
 
 ## Documentation
 
-Start with the [documentation index](docs/README.md). The [documentation governance and source-of-truth policy](docs/governance/documentation-governance-and-source-of-truth.md) defines how Notion and GitHub stay aligned. The [Notion architecture hub](https://app.notion.com/p/441724bfc15d8120930cc3bceb832097) holds architecture knowledge and governance records. The [documentation gap register](docs/governance/documentation-gap-register.md) identifies unresolved specifications and the evidence required to close them.
+Start with the [documentation index](docs/README.md). Run the [Documentation Validation workflow](.github/workflows/docs-validation.yml) to verify internal Markdown links, heading anchors, and JSON Schema document structure. The [documentation governance and source-of-truth policy](docs/governance/documentation-governance-and-source-of-truth.md) defines how Notion and GitHub stay aligned. The [Notion architecture hub](https://app.notion.com/p/441724bfc15d8120930cc3bceb832097) holds architecture knowledge and governance records. The [documentation gap register](docs/governance/documentation-gap-register.md) identifies unresolved specifications and the evidence required to close them.
 
 | Area | Document |
 |---|---|
