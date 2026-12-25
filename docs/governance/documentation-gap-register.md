@@ -74,13 +74,13 @@ It does not claim that software components, runtime security controls, legal rig
 ### G-10 — AI and provider independence conformance
 
 - **Priority:** Critical
-- **Status:** Partially implemented — executable TypeScript prototype added; CI validation pending
+- **Status:** Runtime prototype implemented and CI-validated; production conformance pending
 - **Completed work:** Published the capability-first AI-agnostic/provider-agnostic standard and adapter descriptor; implemented typed capability contracts, policy-aware resolution, replaceable adapter interfaces, a deterministic offline adapter, automated Core boundary tests, resolver policy tests, and a reusable adapter conformance suite exercised with an AI-classified test double. Added runtime CI, required G-10 assurance validation, and corrected contradictory credential/portability schema states.
 - **Primary artifact:** [RSL AI-Agnostic and Provider-Agnostic Architecture Standard](../standards/provider-independence-standard.md).
 - **Executable implementation:** [Capability Runtime Architecture](../architecture/capability-runtime.md), `src/architecture/core/`, and `src/architecture/adapters/`.
 - **Supporting evidence:** [Runtime tests](../../tests/runtime/architecture-boundaries.test.ts), [adapter descriptor schema](../standards/provider-adapter-contract.schema.json), [AI and Provider Independence ADR](decisions/ADR-0001-provider-independence.md), and [assurance register](assurance-register.json).
 - **Approval pending:** RSL architecture authority acceptance of the standard and ADR; assignment of the standards steward and exception authority.
-- **Implementation remaining:** Successful execution of the new CI jobs; full JSON Schema instance validation; production AI/provider adapters; live replacement tests across independent implementations and providers; comparative quality evaluation; and deployment-specific security, privacy, and accessibility evidence.
+- **Implementation remaining:** Full JSON Schema instance validation; production AI/provider adapters; live replacement tests across independent implementations and providers; comparative quality evaluation; and deployment-specific security, privacy, and accessibility evidence.
 - **Closure evidence:** Accepted standard and ADR; successful runtime and schema conformance tests; production adapter evidence; demonstrated replacement of an AI implementation and provider without core contract changes; reviewed portability, privacy, accessibility, and exit evidence.
 - **Do not do:** Claim production readiness, deployed AI/provider integrations, automatic failover, production-grade security controls, or complete runtime independence from prototype code and tests alone.
 
