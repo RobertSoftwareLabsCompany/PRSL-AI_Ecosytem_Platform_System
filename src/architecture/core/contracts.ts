@@ -93,9 +93,8 @@ export class CapabilityError extends Error {
   constructor(
     readonly code: CapabilityFailureCode,
     message: string,
-    options?: ErrorOptions,
   ) {
-    super(message, options);
+    super(message);
     this.name = "CapabilityError";
   }
 }
