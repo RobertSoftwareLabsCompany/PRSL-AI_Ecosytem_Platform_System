@@ -57,6 +57,15 @@ class AIAndProviderIndependenceArtifactTests(unittest.TestCase):
             ["deterministic", "non-ai", "ai", "hybrid"],
         )
 
+    def test_schema_enforces_credential_and_portability_consistency(self):
+        schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
+        credentials_rules = schema["properties"]["credentials"]["allOf"]
+        portability_rules = schema["properties"]["portability"]["allOf"]
+        self.assertEqual(len(credentials_rules), 2)
+        self.assertEqual(credentials_rules[0]["then"]["properties"]["secretReferences"]["maxItems"], 0)
+        self.assertEqual(credentials_rules[1]["then"]["properties"]["secretReferences"]["minItems"], 1)
+        self.assertEqual(portability_rules[0]["then"]["properties"]["formats"]["minItems"], 1)
+
     def test_schema_has_no_model_identifier_or_secret_value_fields(self):
         schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
         schema_text = json.dumps(schema).lower()
