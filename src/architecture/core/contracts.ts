@@ -87,7 +87,6 @@ export type CapabilityFailureCode =
   | "network_not_authorized"
   | "remote_processing_not_authorized"
   | "execution_cancelled"
-  | "execution_timeout"
   | "execution_failed";
 
 export class CapabilityError extends Error {
