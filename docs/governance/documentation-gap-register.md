@@ -100,12 +100,13 @@ It tracks documentation and architecture-specification readiness. It does not cl
 ### G-08 — Automated documentation validation
 
 - **Priority:** Medium
-- **Status:** Implemented — CI run evidence pending
+- **Status:** Validated — pull-request CI passed
 - **Gap addressed:** Added a dependency-free Markdown link/anchor and JSON Schema document validator, five unit tests, and a GitHub Actions workflow triggered by push, pull request, and manual dispatch.
 - **Artifacts:** `scripts/validate_docs.py`, `tests/test_validate_docs.py`, `.github/workflows/docs-validation.yml`.
 - **Action pin:** `actions/checkout` is pinned to full commit SHA `11bd71901bbe5b1630ceea73d27597364c9af683` (v4.2.2); direct dependency pin checker reports one full SHA and zero unresolved references.
 - **Local reproduction:** `python3 -m unittest discover -s tests -v` and `python3 scripts/validate_docs.py`.
-- **Remaining action:** Verify a successful GitHub Actions run on the default branch before marking the CI gate validated.
+- **Validation evidence:** [Documentation Validation run #11](https://github.com/RobertSoftwareLabsCompany/PRSL-AI_Ecosytem_Platform_System/actions/runs/51823608472) completed successfully for PR #1, including all six unit tests and the repository Markdown/schema validator. The PR was merged into main as commit 1be90d383d7931b4c7990e4bc5672526bf7bac31.
+- **Scope limitation:** This is a documentation CI gate, not a product build or runtime test suite.
 
 ### G-09 — License and public-repository terms review
 
