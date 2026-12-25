@@ -61,7 +61,7 @@ The AI adapter conformance test currently uses an AI-classified test double that
 
 ## Run locally or in CI
 
-Requires Node.js 22 or newer:
+Requires Node.js 20 or newer:
 
 ```bash
 npm install --ignore-scripts --no-audit --no-fund
@@ -69,7 +69,7 @@ npm run typecheck
 npm test
 ```
 
-The GitHub Actions workflow runs the TypeScript checks in a Node 22 container and the documentation checks in the existing Python job.
+The GitHub Actions workflow runs the TypeScript checks on the GitHub-hosted Node runtime and the documentation checks in the existing Python job.
 
 ## Explicit limitations
 
