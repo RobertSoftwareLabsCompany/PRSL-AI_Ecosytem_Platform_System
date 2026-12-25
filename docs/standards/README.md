@@ -4,34 +4,37 @@
 
 The PRSL-AI Ecosystem Platform uses shared standards and domain definitions to support consistent architecture and interoperability across independent systems.
 
-The README currently identifies two relevant areas:
+The canonical area label is **ADP Standards**. The expansion of ADP, the formally delegated authority, and institutional approval of the governance charter remain unconfirmed; this repository does not invent them.
 
-- **ADP Standards** — the ecosystem's architectural standards area.
-- **Domain Registry** — the domain-definition and interoperability registry.
+## ADP governance
 
-The exact expansion of ADP, its document taxonomy, normative lifecycle, and machine-readable format are not established in the current verified repository content. This repository therefore does not invent an expansion or publish an unapproved standard.
+The proposed [ADP Standards Governance Charter](adp-standards-governance.md) defines the document taxonomy, normative language, lifecycle, metadata, review roles, conformance requirements, and change control. Its status remains Proposed until the RSL architecture authority explicitly approves it.
 
-## Current documentation
+## Current standards and specifications
 
-- [Domain Registry](domain-registry.md) — confirmed purpose, boundaries, and specification gaps.
+- [Domain Registry](domain-registry.md) — purpose, boundaries, and specification status.
+- [Domain Registry specification](domain-registry-specification.md) — proposed record model and governance.
+- [Domain Registry JSON Schema](domain-registry.schema.json) — proposed machine-readable structure.
 - [Canonical Terminology](terminology.md) — controlled names and architectural vocabulary.
+- [Accessibility and Inclusion Conformance](accessibility-and-inclusion-conformance.md) — proposed measurable baseline.
 - [Architecture Decision Records](../governance/architecture-decision-records.md) — approval lifecycle for changes that affect normative architecture.
 
 ## Standardization rule
 
-A standard becomes normative only when its scope, terminology, requirements, version, ownership, and approval status are documented.
+A standard becomes normative only when its scope, terminology, requirements, version, ownership, and approval status are documented and the responsible authority has explicitly accepted it.
 
-A proposed schema or convention must remain clearly marked as proposed until approved.
+A proposed schema or convention remains non-normative until that approval exists. Publication, merge, directory placement, and successful documentation CI do not constitute approval.
 
 ## Required separation
 
-Standards must distinguish:
+Standards documentation distinguishes:
 
 1. Architectural principles.
 2. Normative requirements.
 3. Interface and data contracts.
 4. Registry records.
 5. Implementation guidance.
-6. Validation and conformance evidence.
+6. Conformance profiles and evidence.
+7. Decision records and approval history.
 
-The presence of a standards directory does not establish that every standard has been specified or implemented.
+See the [assurance register](../governance/assurance-register.json) and [documentation gap register](../governance/documentation-gap-register.md) for current completion and approval status.
