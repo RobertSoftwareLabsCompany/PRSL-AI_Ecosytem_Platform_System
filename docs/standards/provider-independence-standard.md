@@ -298,9 +298,11 @@ No exception may override **Accessibility and Inclusion with Privacy by Default*
 
 ## 12. Current implementation status
 
-This proposal consolidates AI-agnostic and provider-agnostic architecture requirements and defines a replaceable adapter descriptor. It does not claim that a capability resolver, model router, production adapters, circuit breakers, fallback service, credential vault, portability service, dependency scanner, or runtime conformance suite has been implemented.
+The repository now contains an executable TypeScript prototype with system-owned capability contracts, a policy-aware resolver, replaceable adapter interfaces, a deterministic offline adapter, automated architecture-boundary tests, resolver policy tests, and a reusable adapter conformance suite. The AI conformance suite currently runs against an AI-classified test double; it does not validate a live AI model, inference engine, or external provider.
 
-Repository CI currently validates documentation and schema structure and runs artifact-level tests. Full JSON Schema instance validation, executable capability ports, dependency-boundary scanning, adapter contract suites, comparative evaluation, and live replacement tests remain implementation work.
+The implementation and its explicit limits are mapped in [Capability Runtime Architecture](../architecture/capability-runtime.md). CI type-checks and executes the runtime tests alongside documentation validation. This prototype does not claim production readiness, deployed AI/provider integrations, circuit breakers, automatic fallback, a credential vault, a portability service, live implementation replacement, or deployment-level security/privacy/accessibility conformance.
+
+Full JSON Schema instance validation, production adapters, real AI/provider integration tests, comparative evaluation, and live replacement evidence remain open.
 
 ## 13. Related records
 

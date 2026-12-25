@@ -13,7 +13,7 @@ FENCE = re.compile(r"^\s*([~`]{3,})")
 HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$")
 ASSURANCE_PATH = Path("docs/governance/assurance-register.json")
 ASSURANCE_SCHEMA_PATH = Path("docs/governance/assurance-register.schema.json")
-REQUIRED_ASSURANCE_IDS = {"G-01", "G-05", "G-09"}
+REQUIRED_ASSURANCE_IDS = {"G-01", "G-05", "G-09", "G-10"}
 
 
 def slug(text: str) -> str:

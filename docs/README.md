@@ -10,6 +10,7 @@ This directory contains the architectural, governance, standards, integration, s
 | Architecture | Ecosystem structure, responsibilities, and system boundaries | [Ecosystem Architecture](architecture/ecosystem-architecture.md) |
 | Architecture | Platform ownership and product independence | [Platform Boundaries](architecture/platform-boundaries.md) |
 | Architecture | Dependency direction and ownership rules | [Dependency Rules](architecture/dependency-rules.md) |
+| Architecture | Executable capability contracts, resolution, adapters, and conformance boundaries | [Capability Runtime Architecture](architecture/capability-runtime.md) |
 | Architecture | Platform responsibilities and component status | [Component Catalog](architecture/component-catalog.md) |
 | Governance | Constitutional invariants and human-centered requirements | [Constitutional Principles](governance/constitutional-principles.md) |
 | Governance | Decision and implementation status | [Decision Status](governance/decision-status.md) |
@@ -54,9 +55,12 @@ Run locally from the repository root:
 ~~~bash
 python3 -m unittest discover -s tests -v
 python3 scripts/validate_docs.py
+npm install --ignore-scripts --no-audit --no-fund
+npm run typecheck
+npm test
 ~~~
 
-GitHub Actions runs the same checks on pushes, pull requests, and manual dispatch. The validator checks Markdown paths/anchors, JSON Schema document structure, assurance-register shape, required gap identifiers, and evidence paths. It does not execute product builds, validate runtime security controls, or perform a full JSON Schema instance-conformance suite.
+GitHub Actions runs the same checks on pushes, pull requests, and manual dispatch. The validator checks Markdown paths/anchors, JSON Schema document structure, assurance-register shape, required gap identifiers, and evidence paths. The TypeScript job type-checks and tests the capability-runtime prototype. These checks do not establish production deployment, live AI/provider conformance, runtime security certification, or full JSON Schema instance validation.
 
 ## Canonical identity
 
