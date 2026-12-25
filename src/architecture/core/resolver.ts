@@ -78,16 +78,30 @@ export class CapabilityResolver {
       throw new CapabilityError("consent_required", "Explicit user consent is required for this capability.");
     }
 
-    const candidates = this.adapters
+    const registered = this.adapters.filter((adapter) =>
+      adapter.descriptor.capabilityIds.includes(definition.id),
+    );
+    const compatible = registered.filter((adapter) => {
+      const descriptor = adapter.descriptor;
+      if (!descriptor.enabled || descriptor.contractVersion !== definition.contractVersion) return false;
+      if (!includesKind(invocation.profile.allowedImplementationKinds, descriptor.implementationKind)) return false;
+      if (!includesKind(authorization.allowedImplementationKinds, descriptor.implementationKind)) return false;
+      if (!supportsFeatures(descriptor.features, invocation.profile.requiredFeatures)) return false;
+      if (invocation.signal && !descriptor.features.cancellation) return false;
+      if (invocation.profile.offlineOnly && (descriptor.networkRequired || !descriptor.features.offlineExecution)) return false;
+      return true;
+    });
+
+    if (compatible.length === 0) {
+      if (registered.length === 0) {
+        throw new CapabilityError("implementation_unavailable", "No implementation is registered for this capability.");
+      }
+      throw new CapabilityError("feature_unsupported", "No registered implementation satisfies the capability contract.");
+    }
+
+    const candidates = compatible
       .filter((adapter) => {
         const descriptor = adapter.descriptor;
-        if (!descriptor.enabled || !descriptor.capabilityIds.includes(definition.id)) return false;
-        if (descriptor.contractVersion !== definition.contractVersion) return false;
-        if (!includesKind(invocation.profile.allowedImplementationKinds, descriptor.implementationKind)) return false;
-        if (!includesKind(authorization.allowedImplementationKinds, descriptor.implementationKind)) return false;
-        if (!supportsFeatures(descriptor.features, invocation.profile.requiredFeatures)) return false;
-        if (invocation.signal && !descriptor.features.cancellation) return false;
-        if (invocation.profile.offlineOnly && (descriptor.networkRequired || !descriptor.features.offlineExecution)) return false;
         if (descriptor.networkRequired && !authorization.networkAllowed) return false;
         if (descriptor.locality !== "local" && !authorization.remoteProcessingAllowed) return false;
         if (authorization.dataClassification === "restricted" && descriptor.locality !== "local") return false;
@@ -97,10 +111,14 @@ export class CapabilityResolver {
 
     const adapter = candidates[0];
     if (!adapter) {
-      if (this.adapters.some((item) => item.descriptor.capabilityIds.includes(definition.id))) {
-        throw new CapabilityError("feature_unsupported", "No enabled implementation satisfies the capability and execution policy.");
+      if (compatible.some((item) => item.descriptor.networkRequired) && !authorization.networkAllowed) {
+        throw new CapabilityError("network_not_authorized", "Network access was not authorized for this operation.");
       }
-      throw new CapabilityError("implementation_unavailable", "No implementation is registered for this capability.");
+      if (compatible.some((item) => item.descriptor.locality !== "local") &&
+          (!authorization.remoteProcessingAllowed || authorization.dataClassification === "restricted")) {
+        throw new CapabilityError("remote_processing_not_authorized", "Remote processing is not authorized for this data and purpose.");
+      }
+      throw new CapabilityError("feature_unsupported", "No implementation satisfies the execution policy.");
     }
 
     if (invocation.signal?.aborted) {
