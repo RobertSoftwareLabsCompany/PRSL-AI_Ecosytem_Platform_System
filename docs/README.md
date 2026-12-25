@@ -14,13 +14,15 @@ This directory contains the architectural, governance, standards, integration, s
 | Governance | Constitutional invariants and human-centered requirements | [Constitutional Principles](governance/constitutional-principles.md) |
 | Governance | Decision and implementation status | [Decision Status](governance/decision-status.md) |
 | Governance | ADR lifecycle and approval template | [Architecture Decision Records](governance/architecture-decision-records.md) |
-| Governance | Machine-readable disposition of G-01, G-05, and G-09 | [Assurance Register](governance/assurance-register.json) |
+| Governance | Machine-readable disposition of G-01, G-05, G-09, and G-10 | [Assurance Register](governance/assurance-register.json) |
 | Governance | Prioritized documentation and specification gaps | [Documentation Gap Register](governance/documentation-gap-register.md) |
 | Governance | Notion/GitHub authority and synchronization rules | [Source-of-Truth Governance](governance/documentation-governance-and-source-of-truth.md) |
 | Standards | ADP governance, document taxonomy, lifecycle, and approval model | [ADP Standards Governance Charter](standards/adp-standards-governance.md) |
 | Standards | Standards index and Domain Registry links | [Standards](standards/README.md) |
 | Standards | Domain identity and metadata | [Domain Registry](standards/domain-registry.md) |
 | Standards | Canonical names and architectural vocabulary | [Terminology](standards/terminology.md) |
+| Standards | AI-agnostic capabilities, replaceable intelligence implementations, provider isolation, privacy, and conformance | [RSL AI-Agnostic and Provider-Agnostic Architecture Standard](standards/provider-independence-standard.md) |
+| Standards | Machine-readable descriptor for deterministic, non-AI, AI, and hybrid adapters | [RSL Replaceable Adapter Contract Schema](standards/provider-adapter-contract.schema.json) |
 | Integration | Contract-based and explicitly authorized integrations | [Integration Contracts](integration/integration-contracts.md) |
 | Integration | Reusable specification template | [Contract Template](integration/contract-template.md) |
 | Security | Security boundaries and authorization invariants | [Security Boundaries](security/security-boundaries.md) |

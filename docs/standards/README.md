@@ -17,6 +17,8 @@ The proposed [ADP Standards Governance Charter](adp-standards-governance.md) def
 - [Domain Registry JSON Schema](domain-registry.schema.json) — proposed machine-readable structure.
 - [Canonical Terminology](terminology.md) — controlled names and architectural vocabulary.
 - [Accessibility and Inclusion Conformance](accessibility-and-inclusion-conformance.md) — proposed measurable baseline.
+- [RSL AI-Agnostic and Provider-Agnostic Architecture Standard](provider-independence-standard.md) — proposed requirements for capability-first contracts, replaceable AI/non-AI implementations, provider isolation, privacy, portability, and conformance.
+- [RSL Replaceable Adapter Contract Schema](provider-adapter-contract.schema.json) — proposed descriptor for deterministic, non-AI, AI, and hybrid adapters; contains no model identifier and grants no authorization.
 - [Architecture Decision Records](../governance/architecture-decision-records.md) — approval lifecycle for changes that affect normative architecture.
 
 ## Standardization rule

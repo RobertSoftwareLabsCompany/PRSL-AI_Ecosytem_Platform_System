@@ -30,6 +30,7 @@ It does not claim that software components, runtime security controls, legal rig
 | Threat modeling | Platform-specific architecture threat assessment and control verification matrix documented | [Platform Threat Assessment](../security/platform-architecture-threat-assessment.md) |
 | Intellectual property | Publication, permissions, contributor rights, copyright, trademark, and third-party policy documented | [IP and Publication Policy](../legal/intellectual-property-and-publication-policy.md) |
 | Assurance traceability | Machine-readable status and evidence paths | [Assurance Register](assurance-register.json) |
+| AI and provider independence | Proposed capability-first standard, replaceable adapter descriptor, ADR, and artifact-level tests published; institutional approval and runtime conformance remain open | [RSL AI-Agnostic and Provider-Agnostic Architecture Standard](../standards/provider-independence-standard.md) |
 
 ## 4. Targeted gap disposition
 
@@ -69,6 +70,18 @@ It does not claim that software components, runtime security controls, legal rig
 - **External approval only:** Verify chain of title and authority; obtain qualified legal review of RSL-PL 1.1 and public/forking terms; select contributor rights mechanism; verify trademark ownership/registration and governing law; complete third-party license compatibility review.
 - **Closure evidence:** Signed/recorded rights-holder confirmation, approved license and contributor terms, verified trademark/legal details, completed third-party inventory, and approval record.
 - **Do not do:** Claim enforceability, ownership, registration, or license compatibility without evidence.
+
+### G-10 — AI and provider independence conformance
+
+- **Priority:** Critical
+- **Status:** Specified — institutional approval and runtime implementation pending
+- **Completed work:** Consolidated capability-first architecture; AI-agnostic and provider-agnostic boundaries; deterministic, non-AI, AI, and hybrid implementation classes; feature negotiation; normalized results and errors; constrained resolution/fallback; privacy, portability, and conformance evidence. Added a versioned adapter descriptor schema and artifact-level tests.
+- **Primary artifact:** [RSL AI-Agnostic and Provider-Agnostic Architecture Standard](../standards/provider-independence-standard.md).
+- **Supporting artifacts:** [Replaceable Adapter Contract Schema](../standards/provider-adapter-contract.schema.json), [AI and Provider Independence ADR](decisions/ADR-0001-provider-independence.md), [Artifact tests](../../tests/test_provider_independence.py).
+- **Approval pending:** RSL architecture authority acceptance of the standard and ADR; assignment of the standards steward and exception authority.
+- **Implementation remaining:** Full JSON Schema instance validation, executable capability ports and resolver, dependency/model-name boundary scanning, deterministic fake adapters, adapter contract suites, comparative evaluation, and live implementation/provider replacement tests.
+- **Closure evidence:** Accepted standard and ADR; executable conformance tests against real implementations; demonstrated replacement of an AI implementation and provider without core contract changes; reviewed portability and exit evidence.
+- **Do not do:** Claim a production resolver, model router, deployed adapters, runtime AI/provider independence, automatic failover, or completed replacement from documentation and artifact tests alone.
 
 ## 5. Other gaps retained
 
@@ -115,8 +128,8 @@ It does not claim that software components, runtime security controls, legal rig
 
 This repository does not claim:
 
-- A production Platform Core or orchestration runtime.
-- A deployed integration gateway or provider adapter.
+- A production Platform Core, capability resolver, or orchestration runtime.
+- A deployed integration gateway or AI/provider adapter.
 - A populated, machine-readable, normative Domain Registry.
 - A complete authentication or authorization engine.
 - A penetration test, deployed control assessment, or security certification.

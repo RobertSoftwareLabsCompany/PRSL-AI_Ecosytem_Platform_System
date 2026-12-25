@@ -70,6 +70,28 @@
         "Complete third-party license audit",
         "Contributor copyright assignment"
       ]
+    },
+    {
+      "id": "G-10",
+      "title": "AI and provider independence conformance",
+      "status": "specified_external_approval_and_runtime_implementation_pending",
+      "evidence": [
+        "docs/standards/provider-independence-standard.md",
+        "docs/standards/provider-adapter-contract.schema.json",
+        "docs/governance/decisions/ADR-0001-provider-independence.md",
+        "tests/test_provider_independence.py"
+      ],
+      "external_approvals": [
+        "Approve the AI-agnostic and provider-agnostic architecture standard and ADR",
+        "Designate the standards steward and exception authority"
+      ],
+      "not_claimed": [
+        "Production capability resolver",
+        "Production AI or provider adapters",
+        "Runtime implementation replacement",
+        "Automated full JSON Schema instance validation",
+        "Deployment-level AI and cloud independence"
+      ]
     }
   ]
 }
