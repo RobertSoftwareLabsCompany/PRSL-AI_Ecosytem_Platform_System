@@ -35,7 +35,7 @@ This directory contains the architectural, governance, standards, integration, s
 ## Status discipline
 
 - **Confirmed:** an architectural decision explicitly established for the ecosystem.
-- **Proposed:** under review; not normative.
+- **Proposed:** under review; not institutionally normative.
 - **Specified:** testable requirements are documented.
 - **Implemented:** inspectable code or configuration exists.
 - **Validated:** relevant tests or review were executed and evidence is linked.
