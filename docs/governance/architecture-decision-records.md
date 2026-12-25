@@ -52,7 +52,7 @@ Each ADR must include:
 
 ## 5. ADR template
 
-Copy this template into a new file named `docs/decisions/ADR-NNNN-short-title.md`.
+Create new records under `docs/governance/decisions/` using the filename pattern `ADR-NNNN-short-title.md`.
 
 ```markdown
 # ADR-NNNN: Title
