@@ -12,7 +12,7 @@ class ProviderIndependenceArtifactTests(unittest.TestCase):
     def test_standard_preserves_core_invariants(self):
         content = STANDARD.read_text(encoding="utf-8")
         required_phrases = (
-            "Status: Proposed",
+            "**Status:** Proposed",
             "Accessibility and Inclusion with Privacy by Default",
             "Human First. Privacy By Default. Technology Adapters.",
             "Discovery, registration, connectivity",
