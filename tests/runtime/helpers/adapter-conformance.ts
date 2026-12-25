@@ -39,6 +39,7 @@ export async function assertAdapterConformance<TInput, TOutput>(
       dataClassification: invocation.authorization.dataClassification,
       signal: controller.signal,
     }),
+    /cancel/i,
     "Adapter must honor the supplied AbortSignal.",
   );
 }
