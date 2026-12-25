@@ -23,7 +23,6 @@ export interface ExecutionProfile {
   readonly requiredFeatures?: Partial<CapabilityFeatures>;
   readonly offlineOnly?: boolean;
   readonly allowedImplementationKinds?: readonly ImplementationKind[];
-  readonly maxLatencyMs?: number;
 }
 
 export interface AuthorizationContext {
