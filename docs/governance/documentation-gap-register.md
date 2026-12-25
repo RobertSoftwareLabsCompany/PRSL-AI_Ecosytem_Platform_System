@@ -104,10 +104,11 @@ It does not claim that software components, runtime security controls, legal rig
 
 ### G-08 — Automated documentation validation
 
-- **Status:** Previously validated on PR #1; expanded assurance checks in this change require a new CI run.
+- **Status:** Validated — expanded assurance CI passed on PR #2.
 - **Artifacts:** `scripts/validate_docs.py`, `tests/test_validate_docs.py`, `.github/workflows/docs-validation.yml`.
-- **Prior evidence:** [Documentation Validation run #11](https://github.com/RobertSoftwareLabsCompany/PRSL-AI_Ecosytem_Platform_System/actions/runs/51823608472) passed six tests and the prior documentation validator. It does not validate the new assurance checks.
-- **Remaining:** Pass the expanded CI run for this change.
+- **Prior evidence:** [Documentation Validation run #11](https://github.com/RobertSoftwareLabsCompany/PRSL-AI_Ecosytem_Platform_System/actions/runs/51823608472) passed the original six-test suite.
+- **Current evidence:** [Documentation Validation run #15](https://github.com/RobertSoftwareLabsCompany/PRSL-AI_Ecosytem_Platform_System/actions/runs/51825399234) passed the expanded assurance workflow on PR #2, including the added assurance-register and evidence-path checks.
+- **Remaining:** None for the repository documentation validator. Product builds and runtime/security conformance remain outside its scope.
 - **Scope:** Documentation and assurance consistency only; not a product build or runtime test.
 
 ## 6. Explicit non-claims
