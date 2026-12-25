@@ -1,305 +1,149 @@
-PRSL-AI Ecosystem Platform System
+# PRSL-AI Ecosystem Platform
 
-An evolving technology ecosystem by Robert Software Labs.
+A human-centered technology ecosystem developed by Robert Software Labs.
 
-Overview
+## Overview
 
-The PRSL-AI Ecosystem Platform System is the public architectural and technical repository for the PRSL-AI ecosystem, developed by Robert Software Labs (RSL).
+The **PRSL-AI Ecosystem Platform** is the modular technology platform developed and governed by **Robert Software Labs (RSL)**. This repository is the public architectural and technical source for the platform, its shared foundations, standards, integration boundaries, and documented ecosystem relationships.
 
-It documents the platform architecture, engineering foundations, standards, integration contracts, and independently developed software systems.
+The ecosystem exists to create technology that places the human first.
 
-The PRSL-AI Ecosystem Platform provides a modular technological foundation for interoperability, integration, and shared capabilities. Associated products maintain their own identities, architectures, responsibilities, and development lifecycles.
+**Constitutional invariant: Accessibility and Inclusion with Privacy by Default.**
 
-The ecosystem is founded on one constitutional principle:
+**Human First. Privacy By Default. Technology Adapters.**
 
-Human First. Privacy By Default. Technology Adapters.
+Accessibility, inclusion, and privacy are architectural invariants. They are not optional features or provider-dependent capabilities.
 
-Accessibility, inclusion, and privacy are architectural invariants, not optional features or provider-dependent capabilities.
+## Canonical ecosystem identity
 
-Vision
+| Entity | Designation | Responsibility |
+|---|---|---|
+| Organization | Robert Software Labs (RSL) | Institutional governance, research, engineering, and architectural stewardship |
+| Ecosystem | PRSL-AI | The broader human-centered technology ecosystem |
+| Technology platform | PRSL-AI Ecosystem Platform | Modular platform foundations, infrastructure, orchestration, shared capabilities, standards, and contracts |
+| Independent agent | Agent PRSL-AI — Powered by Robert Software Labs | Intelligent agent and platform ambassador |
+| Personal intelligence environment | iRiel AI — System Software & Personal Intelligence Environment | Independent personal intelligence environment |
+| Intelligent applications | iApps | Applications integrated into the iRiel AI experience |
+| Foundation models | i.F.Ms | iRiel Foundation Models and associated intelligence capabilities |
 
-To develop technology that adapts to people rather than requiring people to adapt to technology.
+These entities have distinct identities and responsibilities. The PRSL-AI Ecosystem Platform is the platform; Agent PRSL-AI is the agent. They are not interchangeable.
 
-PRSL-AI aims to establish an interconnected environment where independent systems, intelligent technologies, and software capabilities can evolve while maintaining interoperability, continuity, accessibility, and human control.
+## Ecosystem architecture
 
-Ecosystem Architecture
-
-The architecture separates institutional governance, platform infrastructure, and independent products.
-
+```mermaid
 flowchart TB
     RSL["Robert Software Labs<br/>Organization · Governance · Research · Engineering"]
-    subgraph PLATFORM["PRSL-AI Ecosystem Platform"]
-        CORE["Platform Core"]
-        ORCH["Orchestration & Integration"]
-        INFRA["Shared Infrastructure & Capabilities"]
-        STANDARDS["ADP Standards & Domain Registry"]
-        CORE --> ORCH
-        CORE --> INFRA
-        STANDARDS -.-> CORE
-        STANDARDS -.-> ORCH
-        STANDARDS -.-> INFRA
-    end
-    subgraph PRODUCTS["Independent Ecosystem Products"]
-        AGENT["Agent PRSL-AI<br/>Powered by Robert Software Labs"]
-        subgraph IRIEL["iRiel AI"]
-            IAPPS["iApps<br/>Intelligent Applications"]
-            IFMS["i.F.Ms<br/>iRiel Foundation Models"]
-        end
-    end
+    PLATFORM["PRSL-AI Ecosystem Platform<br/>Core · Infrastructure · Orchestration<br/>Shared Capabilities · Standards · Contracts"]
+    AGENT["Agent PRSL-AI<br/>Powered by Robert Software Labs"]
+    IRIEL["iRiel AI<br/>System Software & Personal Intelligence Environment"]
+    IAPPS["iApps"]
+    IFMS["i.F.Ms"]
+
     RSL --> PLATFORM
-    RSL --> PRODUCTS
-    PLATFORM <--> AGENT
-    PLATFORM <--> IRIEL
+    PLATFORM -. "Optional, authorized contracts" .-> AGENT
+    PLATFORM -. "Applicable shared foundations and contracts" .-> IRIEL
+    IRIEL --> IAPPS
+    IRIEL --> IFMS
+```
 
-The diagram represents logical architectural relationships. Integration is optional and governed by explicit interfaces and authorization contracts.
+This is a logical architecture, not a deployment diagram. It does not claim that every component or integration is implemented.
 
-Architectural Responsibilities
+### Architectural separation
 
-Entity	Responsibility
-Robert Software Labs	Institutional governance, research, and engineering
-PRSL-AI Ecosystem Platform	Modular platform infrastructure, orchestration, and shared capabilities
-Agent PRSL-AI	Independent intelligent agent and platform ambassador
-iRiel AI	Personal Intelligence Environment
-iApps	Intelligent applications within the iRiel experience
-i.F.Ms	iRiel Foundation Models and associated intelligence capabilities
-ADP & Domain Registry	Architectural standards, domain definitions, and interoperability
+- **RSL** governs, researches, and engineers the ecosystem.
+- **The Platform** provides modular shared technological foundations.
+- **Agent PRSL-AI** is an independent agent and is not the Platform Core or a prerequisite for platform operation.
+- **iRiel AI** is an independent personal intelligence environment. It may share applicable foundations and contracts while retaining its own identity, personal state, runtime, tests, and release lifecycle.
+- **iApps** belong to the iRiel experience.
+- **i.F.Ms** identify the foundation-model domain within the iRiel architecture.
 
-1. PRSL-AI Ecosystem Platform
+Independent systems interoperate through explicit interfaces and authorized contracts. Integration does not merge their identities or internal product logic.
 
-The PRSL-AI Ecosystem Platform is the foundational technology platform developed by Robert Software Labs.
+## Platform responsibilities
 
-It provides the architectural foundations and reusable technological capabilities that independent systems may consume through defined interfaces.
+The PRSL-AI Ecosystem Platform provides the architectural foundations for:
 
-Its responsibilities include:
+- Platform Core architecture.
+- Modular infrastructure and reusable capabilities.
+- Orchestration foundations.
+- Integration interfaces and contracts.
+- Interoperability standards and domain definitions.
+- Platform-level security boundaries.
+- Architectural versioning and evolution.
 
-* Platform Core architecture.
-* Modular infrastructure.
-* Orchestration foundations.
-* Integration contracts and interfaces.
-* Shared technical capabilities.
-* Interoperability standards.
-* Platform-level security boundaries.
-* Architectural versioning and evolution.
+The platform does not own the internal product logic, identity, personal state, or lifecycle of independent products that integrate with it.
 
-The platform does not own the internal product logic, identity, or lifecycle of the independent products that integrate with it.
+## Constitutional principles
 
-2. Agent PRSL-AI
+### Accessibility and inclusion
 
-Powered by Robert Software Labs.
+Accessibility and inclusion shape architecture, interaction models, interfaces, and capability design from the beginning.
 
-Agent PRSL-AI is an independent intelligent agent and the ambassador of the PRSL-AI Ecosystem Platform.
+### Privacy by Default
 
-It has its own identity, capabilities, architecture, execution environment, and development lifecycle.
+Personal information remains under appropriate human control. Connectivity or technical capability does not by itself authorize data disclosure.
 
-It may consume platform services through authorized integration contracts.
+### Human autonomy
 
-Architectural Separation
+Technology serves people. Intelligent systems and automation must respect human control and decision-making.
 
-* The Platform is the technology infrastructure.
-* The Agent is an independent intelligent product.
-* The Agent is not the Platform Core.
-* The Platform does not depend on the Agent to operate.
-* The Agent can evolve independently of the Platform.
+### Provider independence
 
-3. iRiel AI
+Capabilities belong to their respective systems, not to external providers. Providers are replaceable resources isolated behind adapters or equivalent boundaries.
 
-System Software & Personal Intelligence Environment.
+### Modularity and interoperability
 
-iRiel AI is an independent personal intelligence environment developed within the broader RSL technology ecosystem.
+Components have clear responsibilities and documented interfaces. Independent systems can interoperate without surrendering their identities or lifecycles.
 
-Its architectural foundations prioritize:
+## Integration and security boundaries
 
-* Human identity and autonomy.
-* Personal intelligence continuity.
-* Accessibility and inclusion.
-* Privacy by Default.
-* User-controlled memory.
-* Provider independence.
-* Modular intelligence capabilities.
+- Capability discovery is not authorization.
+- Connectivity is not consent.
+- Capability availability is not permission.
+- Integrations are optional by default and governed by explicit contracts.
+- External providers must not become the owners of system identity, policy, memory, or continuity.
+- Data exchange must be limited to the documented purpose and authorized scope.
 
-iApps
+## Documentation
 
-iApps are intelligent applications developed within the RSL ecosystem and integrated into the iRiel AI experience.
+The [documentation index](docs/README.md) organizes the current architectural and governance material.
 
-They provide dedicated applications, interfaces, and capabilities that extend the personal intelligence environment.
+| Area | Document |
+|---|---|
+| Ecosystem architecture | [Canonical entities and relationships](docs/architecture/ecosystem-architecture.md) |
+| Platform boundaries | [Platform ownership and product independence](docs/architecture/platform-boundaries.md) |
+| Governance | [Constitutional principles](docs/governance/constitutional-principles.md) |
+| Governance | [Decision and implementation status](docs/governance/decision-status.md) |
+| Standards | [ADP and standards entry point](docs/standards/README.md) |
+| Standards | [Domain Registry](docs/standards/domain-registry.md) |
+| Integration | [Integration contracts](docs/integration/integration-contracts.md) |
+| Security | [Security boundaries](docs/security/security-boundaries.md) |
 
-Examples include:
+## Evidence and implementation status
 
-* iProfile — Personal profile and identity experience.
-* iMemory — Personal intelligence memory management.
-* iNext — Dedicated intelligent application and capabilities.
+This repository distinguishes confirmed architectural decisions, formal specifications, implemented code, tested behavior, and validated outcomes.
 
-iApps maintain defined responsibilities and modular boundaries while participating in the iRiel experience.
+A diagram, directory, proposal, or documentation statement is not proof of an implementation. Components must be described as implemented only when source code or configuration can be inspected. Tests and validation claims require corresponding evidence.
 
-i.F.Ms
+The documentation describes architectural direction and requirements; it does not claim that a production Platform Core, orchestration runtime, integration gateway, Domain Registry implementation, or complete security engine currently exists.
 
-iRiel Foundation Models.
+## Repository scope
 
-A dedicated domain for foundation models and associated intelligence capabilities within the iRiel architecture.
+This repository documents the PRSL-AI Ecosystem Platform and its applicable ecosystem-level architecture.
 
-i.F.Ms support foundation-level intelligence and specialized capabilities. They are not a generic application category.
+Product-specific implementation details, runtime code, personal state, and release processes remain governed by the respective product repositories and specifications. Shared foundations do not erase independent product boundaries.
 
-Core Principles
+## Intellectual property
 
-Accessibility and Inclusion
+This repository is publicly accessible under the **Robert Software Labs Proprietary License (RSL-PL 1.1)**.
 
-Technology must accommodate different human capabilities, interaction methods, and accessibility requirements.
+Public accessibility does not grant unrestricted permission to reproduce, modify, redistribute, sublicense, or commercially exploit protected materials. Third-party components remain subject to their respective licenses.
 
-Privacy By Default
+See [License](License) for the complete terms.
 
-Privacy is an architectural invariant. Personal information must remain under appropriate human control.
-
-Human-Centered Intelligence
-
-Technology exists to serve people. Automation and intelligence must respect human autonomy and decision-making.
-
-Modularity
-
-Components must have clearly defined responsibilities and interfaces, allowing independent development, replacement, and extension.
-
-Interoperability
-
-Independent systems should communicate through documented interfaces and controlled contracts.
-
-Provider Independence
-
-Intelligence capabilities belong to their respective systems, not to external providers. Providers are replaceable resources.
-
-Continuous Evolution
-
-The ecosystem must evolve through real implementations, validation, versioning, and continuously maintained documentation.
-
-Development Philosophy
-
-The platform and its associated systems evolve through:
-
-* Architectural specifications and standards.
-* Modular software implementations.
-* Independent product development.
-* Intelligent agents and orchestration systems.
-* Reusable frameworks and capabilities.
-* Documented integration contracts.
-* Security and accessibility validation.
-* Versioned releases and architectural decision records.
+---
 
-Each system maintains clearly defined responsibilities, interfaces, lifecycle expectations, and security boundaries.
+**Robert Software Labs**  
+*Human First. Privacy By Default. Technology Adapters.*
 
-Repository Organization
-
-PRSL-AI_Ecosystem_Platform_System/
-│
-├── README.md
-├── LICENSE
-├── COPYRIGHT.md
-├── TRADEMARKS.md
-├── CONTRIBUTING.md
-│
-├── platform/
-│   ├── core/
-│   ├── orchestration/
-│   ├── infrastructure/
-│   ├── integrations/
-│   └── specifications/
-│
-├── products/
-│   │
-│   ├── agent-prsl-ai/
-│   │   ├── architecture/
-│   │   ├── capabilities/
-│   │   └── specifications/
-│   │
-│   └── iRiel-AI/
-│       ├── core/
-│       ├── architecture/
-│       ├── iApps/
-│       └── i.F.Ms/
-│
-├── standards/
-│   ├── ADP/
-│   └── domain-registry/
-│
-├── documentation/
-│   ├── architecture/
-│   ├── technical/
-│   ├── guides/
-│   └── visual-resources/
-│
-└── development/
-    ├── roadmap/
-    ├── changelog/
-    └── decisions/
-
-This is the proposed repository organization. Directories become authoritative as their specifications and implementations are established.
-
-Living Documentation & Continuous Evolution
-
-This repository is designed as an active engineering and architectural environment, not a static documentation archive.
-
-Its evolution includes:
-
-Architecture & Visualization
-
-* System architecture diagrams.
-* Component relationship maps.
-* Data flow and integration diagrams.
-* Security and permission boundaries.
-* Architecture decision records.
-
-Technical Documentation
-
-* Versioned specifications.
-* Interface and API contracts.
-* Component responsibilities.
-* Integration requirements.
-* Implementation references.
-
-Engineering & Development
-
-* Development roadmaps.
-* Technical milestones.
-* Implementation status.
-* Testing and validation records.
-* Release history and changelogs.
-
-Ecosystem Evolution
-
-* New platform capabilities.
-* Independent product development.
-* Architectural improvements.
-* Interoperability enhancements.
-* Continuous accessibility and privacy validation.
-
-Documentation must evolve alongside actual implementations. Proposed capabilities must be distinguished from implemented and validated capabilities.
-
-Governance & Intellectual Property
-
-The PRSL-AI Ecosystem Platform System is developed and maintained by Robert Software Labs.
-
-The repository is publicly accessible under the Robert Software Labs Proprietary License (RSL-PL 1.1).
-
-Public accessibility does not constitute unrestricted permission to reproduce, modify, redistribute, sublicense, or commercially exploit protected materials.
-
-Third-party components remain subject to their respective licenses.
-
-See LICENSE for complete licensing terms.
-
-Organization & Ecosystem Identity
-
-Robert Software Labs
-
-Human-centered technology research, engineering, and development.
-
-Identity	Designation
-Organization	Robert Software Labs
-Ecosystem	PRSL-AI
-Technology Platform	PRSL-AI Ecosystem Platform
-Independent Agent	Agent PRSL-AI
-Personal Intelligence Environment	iRiel AI
-Intelligent Applications	iApps
-Foundation Models	i.F.Ms
-
-⸻
-
-Building technology that places the human first.
-
-Robert Software Labs © 2026 — All Rights Reserved.
+Copyright © 2026 Robert Software Labs. All Rights Reserved.
