@@ -21,8 +21,8 @@ This directory contains the architectural, governance, standards, integration, s
 | Standards | Standards index and Domain Registry links | [Standards](standards/README.md) |
 | Standards | Domain identity and metadata | [Domain Registry](standards/domain-registry.md) |
 | Standards | Canonical names and architectural vocabulary | [Terminology](standards/terminology.md) |
-| Standards | Provider-neutral adapter boundaries, portability, privacy, and conformance | [RSL Provider Independence Standard](standards/provider-independence-standard.md) |
-| Standards | Machine-readable provider adapter descriptor | [Provider Adapter Contract Schema](standards/provider-adapter-contract.schema.json) |
+| Standards | AI-agnostic capabilities, replaceable intelligence implementations, provider isolation, privacy, and conformance | [RSL AI-Agnostic and Provider-Agnostic Architecture Standard](standards/provider-independence-standard.md) |
+| Standards | Machine-readable descriptor for deterministic, non-AI, AI, and hybrid adapters | [RSL Replaceable Adapter Contract Schema](standards/provider-adapter-contract.schema.json) |
 | Integration | Contract-based and explicitly authorized integrations | [Integration Contracts](integration/integration-contracts.md) |
 | Integration | Reusable specification template | [Contract Template](integration/contract-template.md) |
 | Security | Security boundaries and authorization invariants | [Security Boundaries](security/security-boundaries.md) |
