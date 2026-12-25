@@ -13,6 +13,7 @@ This directory contains the architectural, governance, standards, integration, a
 | Governance | Constitutional invariants and human-centered requirements | [Constitutional Principles](governance/constitutional-principles.md) |
 | Governance | Distinguishes confirmed decisions from proposals and implementation status | [Decision Status](governance/decision-status.md) |
 | Governance | Records architecture decisions and approval lifecycle | [Architecture Decision Records](governance/architecture-decision-records.md) |
+| Governance | Prioritized documentation and specification gaps with closure criteria | [Documentation Gap Register](governance/documentation-gap-register.md) |
 | Standards | ADP standards and Domain Registry scope | [Standards](standards/README.md) |
 | Standards | Domain Registry purpose and open specification points | [Domain Registry](standards/domain-registry.md) |
 | Standards | Canonical names and architectural vocabulary | [Terminology](standards/terminology.md) |
@@ -31,6 +32,15 @@ This repository distinguishes four different kinds of statements:
 - **Validated** — implementation has passed the relevant tests or review.
 
 A confirmed architectural direction is not evidence that a corresponding software component has been implemented. A proposed design is not a requirement until formally approved.
+
+## How to read this documentation
+
+1. Start with [Ecosystem Architecture](architecture/ecosystem-architecture.md) for canonical entities and relationships.
+2. Read [Platform Boundaries](architecture/platform-boundaries.md) and [Dependency Rules](architecture/dependency-rules.md) before defining dependencies.
+3. Read [Constitutional Principles](governance/constitutional-principles.md) and [Canonical Terminology](standards/terminology.md) before changing normative language.
+4. Use [Integration Contracts](integration/integration-contracts.md) and its [template](integration/contract-template.md) before specifying an integration.
+5. Review [Security Boundaries](security/security-boundaries.md) and the [Threat Modeling Baseline](security/threat-model.md) for security changes.
+6. Check the [Documentation Gap Register](governance/documentation-gap-register.md) for unresolved work and closure evidence.
 
 ## Scope
 
