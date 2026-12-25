@@ -74,14 +74,15 @@ It does not claim that software components, runtime security controls, legal rig
 ### G-10 — AI and provider independence conformance
 
 - **Priority:** Critical
-- **Status:** Specified — institutional approval and runtime implementation pending
-- **Completed work:** Consolidated capability-first architecture; AI-agnostic and provider-agnostic boundaries; deterministic, non-AI, AI, and hybrid implementation classes; feature negotiation; normalized results and errors; constrained resolution/fallback; privacy, portability, and conformance evidence. Added a versioned adapter descriptor schema and artifact-level tests.
+- **Status:** Partially implemented — executable TypeScript prototype added; CI validation pending
+- **Completed work:** Published the capability-first AI-agnostic/provider-agnostic standard and adapter descriptor; implemented typed capability contracts, policy-aware resolution, replaceable adapter interfaces, a deterministic offline adapter, automated Core boundary tests, resolver policy tests, and a reusable adapter conformance suite exercised with an AI-classified test double. Added runtime CI, required G-10 assurance validation, and corrected contradictory credential/portability schema states.
 - **Primary artifact:** [RSL AI-Agnostic and Provider-Agnostic Architecture Standard](../standards/provider-independence-standard.md).
-- **Supporting artifacts:** [Replaceable Adapter Contract Schema](../standards/provider-adapter-contract.schema.json), [AI and Provider Independence ADR](decisions/ADR-0001-provider-independence.md), [Artifact tests](../../tests/test_provider_independence.py).
+- **Executable implementation:** [Capability Runtime Architecture](../architecture/capability-runtime.md), `src/architecture/core/`, and `src/architecture/adapters/`.
+- **Supporting evidence:** [Runtime tests](../../tests/runtime/), [adapter descriptor schema](../standards/provider-adapter-contract.schema.json), [AI and Provider Independence ADR](decisions/ADR-0001-provider-independence.md), and [assurance register](assurance-register.json).
 - **Approval pending:** RSL architecture authority acceptance of the standard and ADR; assignment of the standards steward and exception authority.
-- **Implementation remaining:** Full JSON Schema instance validation, executable capability ports and resolver, dependency/model-name boundary scanning, deterministic fake adapters, adapter contract suites, comparative evaluation, and live implementation/provider replacement tests.
-- **Closure evidence:** Accepted standard and ADR; executable conformance tests against real implementations; demonstrated replacement of an AI implementation and provider without core contract changes; reviewed portability and exit evidence.
-- **Do not do:** Claim a production resolver, model router, deployed adapters, runtime AI/provider independence, automatic failover, or completed replacement from documentation and artifact tests alone.
+- **Implementation remaining:** Successful execution of the new CI jobs; full JSON Schema instance validation; production AI/provider adapters; live replacement tests across independent implementations and providers; comparative quality evaluation; and deployment-specific security, privacy, and accessibility evidence.
+- **Closure evidence:** Accepted standard and ADR; successful runtime and schema conformance tests; production adapter evidence; demonstrated replacement of an AI implementation and provider without core contract changes; reviewed portability, privacy, accessibility, and exit evidence.
+- **Do not do:** Claim production readiness, deployed AI/provider integrations, automatic failover, production-grade security controls, or complete runtime independence from prototype code and tests alone.
 
 ## 5. Other gaps retained
 
