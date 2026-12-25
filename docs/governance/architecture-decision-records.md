@@ -54,7 +54,7 @@ Each ADR must include:
 
 Create new records under `docs/governance/decisions/` using the filename pattern `ADR-NNNN-short-title.md`.
 
-```markdown
+~~~markdown
 # ADR-NNNN: Title
 
 - Status: Proposed
@@ -100,7 +100,11 @@ Create new records under `docs/governance/decisions/` using the filename pattern
 ## Related decisions
 
 - [ADR or specification references]
-```
+~~~
+
+### Current proposals
+
+- [ADR-0001: Provider Independence and Replaceable Adapters](decisions/ADR-0001-provider-independence.md) — Proposed; approval pending.
 
 ## 6. Decision integrity
 
@@ -112,4 +116,4 @@ Create new records under `docs/governance/decisions/` using the filename pattern
 
 ## 7. Current repository status
 
-This repository does not yet contain an accepted ADR series. The template and governance rules are established here; individual architectural decisions must be recorded and approved separately.
+The repository contains a proposed ADR series. ADR-0001 is not accepted. The template and governance rules are established here; individual architectural decisions must be recorded and approved separately.
