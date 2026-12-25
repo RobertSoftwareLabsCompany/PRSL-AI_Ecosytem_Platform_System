@@ -106,7 +106,7 @@ test("resolver returns normalized network and remote-processing policy failures"
     (error: unknown) => error instanceof CapabilityError && error.code === "network_not_authorized",
   );
   await assert.rejects(
-    resolver.execute(invocation({ authorization: { ...allowed, networkAllowed: true } })),
+    resolver.execute(invocation({ profile: { offlineOnly: false }, authorization: { ...allowed, networkAllowed: true } })),
     (error: unknown) => error instanceof CapabilityError && error.code === "remote_processing_not_authorized",
   );
 });
