@@ -101,7 +101,7 @@ It tracks documentation and architecture-specification readiness. It does not cl
 
 - **Priority:** Medium
 - **Status:** Validated — pull-request CI passed
-- **Gap addressed:** Added a dependency-free Markdown link/anchor and JSON Schema document validator, five unit tests, and a GitHub Actions workflow triggered by push, pull request, and manual dispatch.
+- **Gap addressed:** Added a dependency-free Markdown link/anchor and JSON Schema document validator, six unit tests, and a GitHub Actions workflow triggered by push, pull request, and manual dispatch.
 - **Artifacts:** `scripts/validate_docs.py`, `tests/test_validate_docs.py`, `.github/workflows/docs-validation.yml`.
 - **Action pin:** `actions/checkout` is pinned to full commit SHA `11bd71901bbe5b1630ceea73d27597364c9af683` (v4.2.2); direct dependency pin checker reports one full SHA and zero unresolved references.
 - **Local reproduction:** `python3 -m unittest discover -s tests -v` and `python3 scripts/validate_docs.py`.
@@ -128,7 +128,6 @@ Until evidence is recorded, this repository does not claim:
 - A complete authentication or authorization engine.
 - A completed product-specific threat model or security certification.
 - Automated accessibility conformance or security validation.
-- A CI-enforced documentation quality gate.
 - A legally reviewed and operational contribution/licensing program.
 
 ## 6. Closure rules
