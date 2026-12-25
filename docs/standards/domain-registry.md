@@ -24,7 +24,11 @@ The Domain Registry must not be treated as:
 
 Domain discovery and authorization are separate concerns.
 
-## 4. Specification required before normative use
+## 4. Proposed specification
+
+A proposed record schema and lifecycle are documented in [Domain Registry Specification](domain-registry-specification.md), with a machine-readable [JSON Schema](domain-registry.schema.json). Both remain Proposed until approved.
+
+## 5. Specification required before normative use
 
 The following items remain to be formally specified:
 
@@ -40,7 +44,7 @@ The following items remain to be formally specified:
 
 These are specification work items, not claims that the corresponding registry features already exist.
 
-## 5. Registry record status
+## 6. Registry record status
 
 No domain entries are declared normative by this document. Existing names in ecosystem documentation are architectural entities, not automatically validated registry records.
 
