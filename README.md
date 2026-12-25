@@ -6,9 +6,9 @@ Overview
 
 The PRSL-AI Ecosystem Platform System is the public architectural and technical repository for the PRSL-AI ecosystem, developed by Robert Software Labs (RSL).
 
-It documents the platform’s architecture, engineering foundations, standards, integration contracts, and independently developed software systems.
+It documents the platform architecture, engineering foundations, standards, integration contracts, and independently developed software systems.
 
-The PRSL-AI Ecosystem Platform provides a modular technological foundation for interoperability, integration, and shared capabilities. Products and intelligent systems maintain their own identities, architectures, responsibilities, and development lifecycles.
+The PRSL-AI Ecosystem Platform provides a modular technological foundation for interoperability, integration, and shared capabilities. Associated products maintain their own identities, architectures, responsibilities, and development lifecycles.
 
 The ecosystem is founded on one constitutional principle:
 
@@ -43,15 +43,13 @@ flowchart TB
         AGENT["Agent PRSL-AI<br/>Powered by Robert Software Labs"]
         subgraph IRIEL["iRiel AI"]
             IAPPS["iApps<br/>Intelligent Applications"]
-            IFMS["i.F.Ms<br/>Foundation Models"]
+            IFMS["i.F.Ms<br/>iRiel Foundation Models"]
         end
-        RAPPS["rApps<br/>Independent RSL Applications"]
     end
     RSL --> PLATFORM
     RSL --> PRODUCTS
     PLATFORM <--> AGENT
     PLATFORM <--> IRIEL
-    PLATFORM <--> RAPPS
 
 The diagram represents logical architectural relationships. Integration is optional and governed by explicit interfaces and authorization contracts.
 
@@ -62,9 +60,8 @@ Robert Software Labs	Institutional governance, research, and engineering
 PRSL-AI Ecosystem Platform	Modular platform infrastructure, orchestration, and shared capabilities
 Agent PRSL-AI	Independent intelligent agent and platform ambassador
 iRiel AI	Personal Intelligence Environment
-iApps	Intelligent applications integrated into the iRiel experience
+iApps	Intelligent applications within the iRiel experience
 i.F.Ms	iRiel Foundation Models and associated intelligence capabilities
-rApps	Independent applications developed within the RSL ecosystem
 ADP & Domain Registry	Architectural standards, domain definitions, and interoperability
 
 1. PRSL-AI Ecosystem Platform
@@ -84,7 +81,7 @@ Its responsibilities include:
 * Platform-level security boundaries.
 * Architectural versioning and evolution.
 
-The platform does not own the internal product logic, identity, or lifecycle of the independent systems that integrate with it.
+The platform does not own the internal product logic, identity, or lifecycle of the independent products that integrate with it.
 
 2. Agent PRSL-AI
 
@@ -96,7 +93,7 @@ It has its own identity, capabilities, architecture, execution environment, and 
 
 It may consume platform services through authorized integration contracts.
 
-Architectural separation:
+Architectural Separation
 
 * The Platform is the technology infrastructure.
 * The Agent is an independent intelligent product.
@@ -122,15 +119,17 @@ Its architectural foundations prioritize:
 
 iApps
 
-Intelligent applications integrated into the iRiel AI experience.
+iApps are intelligent applications developed within the RSL ecosystem and integrated into the iRiel AI experience.
 
-Examples:
+They provide dedicated applications, interfaces, and capabilities that extend the personal intelligence environment.
 
-* iProfile
-* iMemory
-* iNext
+Examples include:
 
-iApps extend the personal intelligence environment through dedicated applications and capabilities.
+* iProfile — Personal profile and identity experience.
+* iMemory — Personal intelligence memory management.
+* iNext — Dedicated intelligent application and capabilities.
+
+iApps maintain defined responsibilities and modular boundaries while participating in the iRiel experience.
 
 i.F.Ms
 
@@ -138,21 +137,7 @@ iRiel Foundation Models.
 
 A dedicated domain for foundation models and associated intelligence capabilities within the iRiel architecture.
 
-i.F.Ms are not a generic application category.
-
-4. rApps
-
-Independent applications developed by Robert Software Labs.
-
-rApps maintain their own product identities, architectures, and lifecycles.
-
-They may consume PRSL-AI Ecosystem Platform capabilities without becoming part of the iRiel AI experience.
-
-Architectural distinction:
-
-* iApps belong to the iRiel experience.
-* rApps are independent RSL applications.
-* Neither category is synonymous with the other.
+i.F.Ms support foundation-level intelligence and specialized capabilities. They are not a generic application category.
 
 Core Principles
 
@@ -223,15 +208,11 @@ PRSL-AI_Ecosystem_Platform_System/
 │   │   ├── capabilities/
 │   │   └── specifications/
 │   │
-│   ├── iRiel-AI/
-│   │   ├── core/
-│   │   ├── architecture/
-│   │   ├── iApps/
-│   │   └── i.F.Ms/
-│   │
-│   └── rApps/
-│       ├── applications/
-│       └── specifications/
+│   └── iRiel-AI/
+│       ├── core/
+│       ├── architecture/
+│       ├── iApps/
+│       └── i.F.Ms/
 │
 ├── standards/
 │   ├── ADP/
@@ -300,7 +281,7 @@ Public accessibility does not constitute unrestricted permission to reproduce, m
 
 Third-party components remain subject to their respective licenses.
 
-See LICENSE⁠￼ for complete licensing terms.
+See LICENSE for complete licensing terms.
 
 Organization & Ecosystem Identity
 
@@ -314,9 +295,8 @@ Ecosystem	PRSL-AI
 Technology Platform	PRSL-AI Ecosystem Platform
 Independent Agent	Agent PRSL-AI
 Personal Intelligence Environment	iRiel AI
-iRiel Applications	iApps
+Intelligent Applications	iApps
 Foundation Models	i.F.Ms
-Independent Applications	rApps
 
 ⸻
 
