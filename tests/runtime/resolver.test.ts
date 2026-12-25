@@ -79,6 +79,51 @@ test("resolver does not select remote adapters without explicit remote authoriza
   assert.equal(result.metadata.adapterId, localAdapter.descriptor.adapterId);
 });
 
+test("resolver rejects consent-required capabilities without explicit consent", async () => {
+  const consentDefinition = { ...textSummaryDefinition, consentRequired: true };
+  const resolver = new CapabilityResolver([consentDefinition], [new DeterministicTextSummaryAdapter()]);
+  await assert.rejects(
+    resolver.execute(invocation({ authorization: { ...allowed, consentGranted: false } })),
+    (error: unknown) => error instanceof CapabilityError && error.code === "consent_required",
+  );
+});
+
+test("resolver returns normalized network and remote-processing policy failures", async () => {
+  const localAdapter = new DeterministicTextSummaryAdapter();
+  const remoteAdapter = {
+    descriptor: {
+      ...localAdapter.descriptor,
+      adapterId: "test.remote.only",
+      implementationKind: "ai" as const,
+      locality: "remote" as const,
+      networkRequired: true,
+    },
+    async execute() { return { summary: "remote" }; },
+  };
+  const resolver = new CapabilityResolver([textSummaryDefinition], [remoteAdapter]);
+  await assert.rejects(
+    resolver.execute(invocation()),
+    (error: unknown) => error instanceof CapabilityError && error.code === "network_not_authorized",
+  );
+  await assert.rejects(
+    resolver.execute(invocation({ authorization: { ...allowed, networkAllowed: true } })),
+    (error: unknown) => error instanceof CapabilityError && error.code === "remote_processing_not_authorized",
+  );
+});
+
+test("resolver rejects invalid adapter output", async () => {
+  const localAdapter = new DeterministicTextSummaryAdapter();
+  const invalidAdapter = {
+    descriptor: { ...localAdapter.descriptor, adapterId: "test.invalid.output", priority: 100 },
+    async execute() { return { summary: "" }; },
+  };
+  const resolver = new CapabilityResolver([textSummaryDefinition], [invalidAdapter]);
+  await assert.rejects(
+    resolver.execute(invocation()),
+    (error: unknown) => error instanceof CapabilityError && error.code === "invalid_output",
+  );
+});
+
 test("resolver rejects pre-cancelled invocations", async () => {
   const controller = new AbortController();
   controller.abort();
