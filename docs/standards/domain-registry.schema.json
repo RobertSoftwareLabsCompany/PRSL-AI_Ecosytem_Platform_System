@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.robertsoftwarelabs.example/prsl-ai/domain-registry/0.1.0",
+  "title": "PRSL-AI Domain Registry Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "domainId", "name", "description", "owner", "lifecycle", "version", "responsibilities", "nonGoals", "dependencies", "dataClassifications", "contracts", "createdAt", "updatedAt", "source"],
+  "properties": {
+    "schemaVersion": {"const": "0.1.0"},
+    "domainId": {"type": "string", "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)+$", "maxLength": 160},
+    "name": {"type": "string", "minLength": 1, "maxLength": 120},
+    "description": {"type": "string", "minLength": 1, "maxLength": 1000},
+    "owner": {"type": "string", "minLength": 3, "maxLength": 160},
+    "lifecycle": {"enum": ["proposed", "active", "deprecated", "retired"]},
+    "version": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"},
+    "responsibilities": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 500}},
+    "nonGoals": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 500}},
+    "dependencies": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["domainId", "relationship"], "properties": {"domainId": {"type": "string", "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)+$"}, "relationship": {"enum": ["requires", "uses", "integrates-with"]}, "versionRange": {"type": "string", "maxLength": 80}}}},
+    "dataClassifications": {"type": "array", "uniqueItems": true, "items": {"enum": ["public", "internal", "confidential", "restricted"]}},
+    "contracts": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["contractId", "version"], "properties": {"contractId": {"type": "string", "minLength": 3, "maxLength": 160}, "version": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"}}}},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "updatedAt": {"type": "string", "format": "date-time"},
+    "source": {"type": "string", "format": "uri", "minLength": 8}
+  }
+}
