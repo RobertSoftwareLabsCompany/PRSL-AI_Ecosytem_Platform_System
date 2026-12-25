@@ -1,0 +1,177 @@
+ROBERT SOFTWARE LABS PROPRIETARY LICENSE
+
+RSL-PL 1.1 — Proprietary Software and Intellectual Property License
+
+Copyright © 2026 Robert Software Labs. All Rights Reserved.
+
+Licensor: Robert Software Labs
+License Identifier: RSL-PL-1.1
+License Type: Proprietary / Source-Available
+Applicable Scope: Software, source code, documentation, architecture, specifications, and associated intellectual property.
+
+⸻
+
+1. DEFINITIONS
+
+For the purposes of this license:
+
+* Licensor: Robert Software Labs (RSL), the rights holder or authorized licensing entity.
+* Software: All source code, executable code, scripts, modules, libraries, interfaces, and implementations covered by this license.
+* Documentation: Technical documentation, architectural descriptions, specifications, diagrams, visual materials, and development resources.
+* Ecosystem: The PRSL-AI Ecosystem Platform and its associated systems, agents, modules, integrations, and technologies.
+* User: Any individual or organization accessing or interacting with materials distributed under this license.
+* Derivative Work: Any adaptation, modification, transformation, or work based upon protected materials, to the extent recognized under applicable copyright law.
+
+2. OWNERSHIP AND INTELLECTUAL PROPERTY
+
+All intellectual property rights in the original materials distributed through this repository remain with Robert Software Labs or their respective identified rights holders.
+
+This includes, without limitation:
+
+* Software architecture and system designs.
+* Source code and software implementations.
+* Core systems, modules, and internal components.
+* APIs, interfaces, schemas, and technical specifications.
+* Algorithms and original implementation methods.
+* Documentation, diagrams, and technical illustrations.
+* Original visual identities and proprietary design assets.
+
+Public availability does not constitute a transfer, assignment, abandonment, or waiver of intellectual property rights.
+
+3. PUBLIC ACCESS AND TRANSPARENCY
+
+Robert Software Labs may make its repositories publicly accessible to promote transparency, technical visibility, research, architectural documentation, and ecosystem development.
+
+Public accessibility does not grant unrestricted software usage rights.
+
+Unless expressly authorized by this license or applicable law, accessing, viewing, or studying repository materials does not grant permission to reproduce, distribute, modify, commercially exploit, or incorporate protected materials into another product or system.
+
+4. LIMITED PERMISSIONS
+
+Users are permitted to:
+
+* Access publicly available repository materials.
+* View and read source code and documentation.
+* Reference publicly available architectural information.
+* Cite and identify Robert Software Labs as the original source, with appropriate attribution.
+* Perform activities independently permitted by applicable law.
+
+These permissions do not constitute a general software distribution, modification, sublicensing, or commercial usage license.
+
+5. RESTRICTED ACTIVITIES
+
+Without prior written authorization from Robert Software Labs, users may not:
+
+1. Reproduce or redistribute substantial portions of proprietary source code.
+2. Publish modified or adapted versions of protected software.
+3. Create, distribute, or commercialize derivative software based on protected implementations.
+4. Incorporate proprietary components into third-party products or platforms.
+5. Sublicense, sell, rent, lease, or transfer software usage rights.
+6. Remove, alter, or conceal copyright and ownership notices.
+7. Misrepresent authorship, ownership, origin, or institutional affiliation.
+8. Use protected branding or identity assets in ways that imply unauthorized endorsement or affiliation.
+
+Nothing in this section restricts rights that cannot lawfully be excluded under applicable law.
+
+6. CONTRIBUTIONS AND THIRD-PARTY MATERIALS
+
+Contributions submitted to Robert Software Labs repositories remain subject to their applicable ownership and licensing arrangements.
+
+Submitting a contribution does not automatically transfer its copyright to Robert Software Labs.
+
+Where necessary, separate written contribution terms or a Contributor License Agreement (CLA) may establish the rights required for review, integration, modification, distribution, and maintenance of contributed materials.
+
+Third-party dependencies, libraries, tools, and externally licensed materials remain subject to their respective licenses.
+
+In the event of conflicting licensing obligations, the applicable third-party license governs the relevant third-party material.
+
+7. TRADEMARKS AND BRAND PROTECTION
+
+This license does not grant rights to use, register, reproduce, or commercially exploit trademarks, trade names, logos, product identities, or institutional branding owned by Robert Software Labs.
+
+Protected designations include, but are not limited to:
+
+* Robert Software Labs.
+* RSL.
+* PRSL-AI.
+* PRSL-AI Ecosystem.
+* PRSL-AI Ecosystem Platform.
+* Agent PRSL-AI.
+* iRiel AI.
+
+All associated logos, visual identities, and distinctive brand assets remain subject to their respective intellectual property protections.
+
+Independent identification, factual reference, and legally permitted nominative use are not prohibited.
+
+8. COMMERCIAL LICENSING AND AUTHORIZATION
+
+Commercial exploitation, enterprise deployment, redistribution, integration, sublicensing, and other activities requiring additional permissions must be covered by a separate written authorization from Robert Software Labs.
+
+Robert Software Labs reserves the right to establish different licensing arrangements for:
+
+* Commercial implementations.
+* Enterprise integrations.
+* Technology partnerships.
+* Authorized redistribution.
+* OEM and white-label arrangements.
+* Institutional and research collaborations.
+
+No commercial license is implied by public repository availability.
+
+9. INDEPENDENT DEVELOPMENT
+
+This license does not claim ownership over independently developed software, general programming techniques, ideas, concepts, methods, or technologies that are not protected by applicable intellectual property rights.
+
+Independent implementations that do not unlawfully reproduce protected expression or otherwise infringe applicable rights remain outside the scope of this license.
+
+10. DISCLAIMER OF WARRANTIES
+
+The software and documentation are provided “AS IS” and “AS AVAILABLE”, without warranties of any kind, express or implied, to the maximum extent permitted by applicable law.
+
+Robert Software Labs does not guarantee uninterrupted availability, error-free operation, compatibility, accuracy, security, or suitability for any particular purpose.
+
+11. LIMITATION OF LIABILITY
+
+To the maximum extent permitted by applicable law, Robert Software Labs shall not be liable for indirect, incidental, special, consequential, or punitive damages arising from access to, use of, inability to use, or reliance upon the licensed materials.
+
+Nothing in this license excludes or limits liability that cannot legally be excluded or limited.
+
+12. TERMINATION
+
+Permissions granted under this license terminate automatically upon a material violation of its applicable terms, subject to any mandatory legal requirements.
+
+Upon termination, the affected user must cease activities that depend on the terminated permissions.
+
+Termination does not eliminate obligations or liabilities arising before termination, nor does it affect rights that survive under applicable law.
+
+13. RESERVATION OF RIGHTS
+
+All rights not expressly granted under this license are reserved by Robert Software Labs or the respective rights holders.
+
+No permission, authorization, or license shall be inferred solely from repository visibility, publication, technical accessibility, or the absence of a specific restriction.
+
+14. GOVERNING LAW AND JURISDICTION
+
+The governing law and competent jurisdiction shall be specified in an applicable licensing agreement or formal legal notice issued by Robert Software Labs.
+
+Nothing in this provision overrides mandatory legal protections or jurisdictional requirements applicable to a particular user.
+
+15. AMENDMENTS AND VERSIONING
+
+Robert Software Labs may publish revised versions of this license.
+
+Each release must identify its applicable license version and publication date.
+
+Unless expressly stated otherwise, a new version does not automatically replace the terms governing previously authorized uses.
+
+16. CONTACT AND LICENSING REQUESTS
+
+Requests concerning commercial licensing, permissions, partnerships, redistribution, intellectual property, or other authorized uses must be directed to Robert Software Labs through its officially designated communication channels.
+
+⸻
+
+ROBERT SOFTWARE LABS
+
+Human First. Privacy By Default. Technology Adapters.
+
+RSL-PL 1.1 — All Rights Reserved.
