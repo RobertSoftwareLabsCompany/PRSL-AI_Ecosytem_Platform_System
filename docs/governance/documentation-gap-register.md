@@ -26,9 +26,9 @@ It tracks documentation and architecture-specification readiness. It does not cl
 | Constitutional invariant | Documented | [Constitutional Principles](constitutional-principles.md) |
 | Decision and implementation status vocabulary | Documented | [Decision Status](decision-status.md) |
 | ADR lifecycle and template | Documented; no accepted ADR series recorded | [Architecture Decision Records](architecture-decision-records.md) |
-| Canonical terminology | Documented | [Terminology](../../standards/terminology.md) |
-| Integration principles and contract template | Documented; no production contract/runtime asserted | [Integration Contracts](../../integration/integration-contracts.md) |
-| Security boundaries and threat-modeling method | Documented; no completed product threat assessment asserted | [Security Boundaries](../../security/security-boundaries.md), [Threat Modeling Baseline](../../security/threat-model.md) |
+| Canonical terminology | Documented | [Terminology](../standards/terminology.md) |
+| Integration principles and contract template | Documented; no production contract/runtime asserted | [Integration Contracts](../integration/integration-contracts.md) |
+| Security boundaries and threat-modeling method | Documented; no completed product threat assessment asserted | [Security Boundaries](../security/security-boundaries.md), [Threat Modeling Baseline](../security/threat-model.md) |
 
 ## 4. Prioritized open gaps
 
