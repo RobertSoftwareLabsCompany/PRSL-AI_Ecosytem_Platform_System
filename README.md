@@ -107,7 +107,7 @@ Components have clear responsibilities and documented interfaces. Independent sy
 
 ## Documentation
 
-The [documentation index](docs/README.md) organizes the current architectural and governance material.
+Start with the [documentation index](docs/README.md). The [documentation gap register](docs/governance/documentation-gap-register.md) identifies unresolved specifications and the evidence required to close them.
 
 | Area | Document |
 |---|---|
@@ -118,6 +118,7 @@ The [documentation index](docs/README.md) organizes the current architectural an
 | Governance | [Constitutional principles](docs/governance/constitutional-principles.md) |
 | Governance | [Decision and implementation status](docs/governance/decision-status.md) |
 | Governance | [Architecture Decision Records](docs/governance/architecture-decision-records.md) |
+| Governance | [Documentation gap register](docs/governance/documentation-gap-register.md) |
 | Standards | [ADP and standards entry point](docs/standards/README.md) |
 | Standards | [Domain Registry](docs/standards/domain-registry.md) |
 | Standards | [Canonical terminology](docs/standards/terminology.md) |
@@ -125,6 +126,12 @@ The [documentation index](docs/README.md) organizes the current architectural an
 | Integration | [Contract template](docs/integration/contract-template.md) |
 | Security | [Security boundaries](docs/security/security-boundaries.md) |
 | Security | [Threat modeling baseline](docs/security/threat-model.md) |
+
+## Repository operation
+
+- [Contributing](CONTRIBUTING.md) explains the documentation change and review process.
+- [Security policy](SECURITY.md) explains how to report a suspected vulnerability.
+- See [License](License) for the repository's stated proprietary licensing terms.
 
 ## Evidence and implementation status
 
