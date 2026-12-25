@@ -181,8 +181,8 @@ test("resolver rejects duplicate adapter identifiers at registration", () => {
 test("resolver rejects malformed adapter descriptors at registration", () => {
   const adapter = new DeterministicTextSummaryAdapter();
   const malformed = {
-    ...adapter,
     descriptor: { ...adapter.descriptor, priority: Number.NaN },
+    execute: adapter.execute.bind(adapter),
   };
   assert.throws(
     () => new CapabilityResolver([textSummaryDefinition], [malformed]),
