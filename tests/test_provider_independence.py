@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STANDARD = ROOT / "docs/standards/provider-independence-standard.md"
 SCHEMA = ROOT / "docs/standards/provider-adapter-contract.schema.json"
 ADR = ROOT / "docs/governance/decisions/ADR-0001-provider-independence.md"
+ASSURANCE_SCHEMA = ROOT / "docs/governance/assurance-register.schema.json"
 
 
 class AIAndProviderIndependenceArtifactTests(unittest.TestCase):
@@ -56,6 +57,11 @@ class AIAndProviderIndependenceArtifactTests(unittest.TestCase):
             schema["properties"]["implementationKind"]["enum"],
             ["deterministic", "non-ai", "ai", "hybrid"],
         )
+
+    def test_assurance_schema_requires_g10(self):
+        schema = json.loads(ASSURANCE_SCHEMA.read_text(encoding="utf-8"))
+        self.assertIn("G-10", schema["properties"]["records"]["items"]["properties"]["id"]["enum"])
+        self.assertGreaterEqual(schema["properties"]["records"]["minItems"], 4)
 
     def test_schema_enforces_credential_and_portability_consistency(self):
         schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
