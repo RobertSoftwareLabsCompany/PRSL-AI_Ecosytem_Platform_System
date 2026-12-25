@@ -74,7 +74,7 @@
     {
       "id": "G-10",
       "title": "AI and provider independence conformance",
-      "status": "runtime_prototype_implemented_validation_pending",
+      "status": "runtime_prototype_validated_production_conformance_pending",
       "evidence": [
         "docs/standards/provider-independence-standard.md",
         "docs/standards/provider-adapter-contract.schema.json",
