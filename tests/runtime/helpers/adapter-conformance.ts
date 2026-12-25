@@ -25,4 +25,20 @@ export async function assertAdapterConformance<TInput, TOutput>(
   });
 
   assert.equal(definition.validateOutput(output), true);
+
+  const controller = new AbortController();
+  controller.abort();
+  const cancelledInvocation: CapabilityInvocation<TInput> = {
+    ...invocation,
+    signal: controller.signal,
+  };
+  await assert.rejects(
+    adapter.execute(cancelledInvocation, {
+      requestId: invocation.requestId,
+      purpose: invocation.authorization.purpose,
+      dataClassification: invocation.authorization.dataClassification,
+      signal: controller.signal,
+    }),
+    "Adapter must honor the supplied AbortSignal.",
+  );
 }
