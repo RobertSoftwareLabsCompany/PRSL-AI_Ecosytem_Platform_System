@@ -53,7 +53,7 @@ The following require separate formal specifications before they can be treated 
 - Secret and credential handling.
 - Key management and cryptographic requirements.
 - Audit event schema and retention.
-- Threat model and trust boundaries.
+- Product-specific threat models and assessed deployment trust boundaries.
 - Security testing and incident response.
 
 ## 7. Status
