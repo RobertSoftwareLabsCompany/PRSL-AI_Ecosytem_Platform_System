@@ -14,6 +14,7 @@ This directory contains the architectural, governance, standards, integration, a
 | Governance | Distinguishes confirmed decisions from proposals and implementation status | [Decision Status](governance/decision-status.md) |
 | Governance | Records architecture decisions and approval lifecycle | [Architecture Decision Records](governance/architecture-decision-records.md) |
 | Governance | Prioritized documentation and specification gaps with closure criteria | [Documentation Gap Register](governance/documentation-gap-register.md) |
+| Governance | Defines authority boundaries and synchronization between Notion and GitHub | [Documentation Governance and Source-of-Truth Alignment](governance/documentation-governance-and-source-of-truth.md) |
 | Standards | ADP standards and Domain Registry scope | [Standards](standards/README.md) |
 | Standards | Domain Registry purpose and open specification points | [Domain Registry](standards/domain-registry.md) |
 | Standards | Canonical names and architectural vocabulary | [Terminology](standards/terminology.md) |
@@ -41,6 +42,10 @@ A confirmed architectural direction is not evidence that a corresponding softwar
 4. Use [Integration Contracts](integration/integration-contracts.md) and its [template](integration/contract-template.md) before specifying an integration.
 5. Review [Security Boundaries](security/security-boundaries.md) and the [Threat Modeling Baseline](security/threat-model.md) for security changes.
 6. Check the [Documentation Gap Register](governance/documentation-gap-register.md) for unresolved work and closure evidence.
+
+## Notion alignment
+
+The [Notion Architecture, Standards & Domain Registry hub](https://app.notion.com/p/441724bfc15d8120930cc3bceb832097) is the governance and architecture knowledge entry point. This repository remains the version-controlled technical source for its platform specifications, contracts, and implementation evidence. The [source-of-truth policy](governance/documentation-governance-and-source-of-truth.md) defines how records are synchronized and how conflicts are resolved.
 
 ## Scope
 
