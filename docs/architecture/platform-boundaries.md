@@ -51,9 +51,9 @@ External providers, services, models, and accounts are replaceable resources, no
 
 The platform must not make a particular provider, vendor, account, cloud, or external service a universal architectural prerequisite.
 
-A provider adapter does not gain authority over the identity, policies, memory, or lifecycle of the system using it.
+A provider adapter does not gain authority over the identity, policies, memory, or lifecycle of the system using it.\n\n## 5. iRiel independence\n\niRiel AI retains ownership of its personal identity, memory, continuity, local state, product runtime, and internal orchestration. The platform may provide applicable shared foundations only through documented and authorized contracts. Agent PRSL-AI is not a mandatory intermediary for iRiel. Basic iRiel functionality must not require account creation or an external provider connection.\n\nThe following section numbers are intentionally shifted below.
 
-## 5. Integration conditions
+## 6. Integration conditions
 
 An integration must be:
 
@@ -64,7 +64,7 @@ An integration must be:
 5. Bounded by the data and operations required for that integration.
 6. Replaceable without transferring system identity or ownership to the provider.
 
-## 6. Change control
+## 7. Change control
 
 A change to a shared platform contract can affect multiple independent systems. Such a change must identify:
 
@@ -77,6 +77,6 @@ A change to a shared platform contract can affect multiple independent systems. 
 
 Product-specific changes should remain in the product's own specification and implementation records unless they alter a shared platform contract.
 
-## 7. Non-goals
+## 8. Non-goals
 
 The platform boundary does not prescribe a specific cloud topology, server architecture, provider, model vendor, programming language, deployment vendor, or product runtime. Those decisions require separate, explicit specifications and must not be inferred from this document.
