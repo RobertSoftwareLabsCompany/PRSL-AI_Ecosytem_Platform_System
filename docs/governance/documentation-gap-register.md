@@ -30,6 +30,7 @@ It does not claim that software components, runtime security controls, legal rig
 | Threat modeling | Platform-specific architecture threat assessment and control verification matrix documented | [Platform Threat Assessment](../security/platform-architecture-threat-assessment.md) |
 | Intellectual property | Publication, permissions, contributor rights, copyright, trademark, and third-party policy documented | [IP and Publication Policy](../legal/intellectual-property-and-publication-policy.md) |
 | Assurance traceability | Machine-readable status and evidence paths | [Assurance Register](assurance-register.json) |
+| Provider independence | Proposed standard, adapter descriptor schema, ADR, and artifact-level tests published; institutional approval and runtime conformance remain open | [RSL Provider Independence Standard](../standards/provider-independence-standard.md) |
 
 ## 4. Targeted gap disposition
 
@@ -69,6 +70,18 @@ It does not claim that software components, runtime security controls, legal rig
 - **External approval only:** Verify chain of title and authority; obtain qualified legal review of RSL-PL 1.1 and public/forking terms; select contributor rights mechanism; verify trademark ownership/registration and governing law; complete third-party license compatibility review.
 - **Closure evidence:** Signed/recorded rights-holder confirmation, approved license and contributor terms, verified trademark/legal details, completed third-party inventory, and approval record.
 - **Do not do:** Claim enforceability, ownership, registration, or license compatibility without evidence.
+
+### G-10 — Provider independence conformance
+
+- **Priority:** High
+- **Status:** Specified — institutional approval and runtime implementation pending
+- **Completed work:** Consolidated provider-neutral capability ownership, adapter isolation, authorization and consent boundaries, data portability, network/offline behavior, failure handling, and conformance evidence in a proposed standard; added a versioned JSON Schema and artifact-level tests.
+- **Primary artifact:** [RSL Provider Independence Standard](../standards/provider-independence-standard.md).
+- **Supporting artifacts:** [Provider Adapter Contract Schema](../standards/provider-adapter-contract.schema.json), [Provider Independence ADR](decisions/ADR-0001-provider-independence.md), [Provider independence artifact tests](../../tests/test_provider_independence.py).
+- **Approval pending:** RSL architecture authority acceptance of the standard and ADR; assignment of a standards steward and exception authority.
+- **Implementation remaining:** Full JSON Schema instance validation, dependency-boundary scanning, adapter contract tests, provider replacement tests, and environment-specific portability evidence.
+- **Closure evidence:** Accepted decision and standard version; executable conformance tests against real adapters; reviewed portability and exit evidence.
+- **Do not do:** Claim deployed provider adapters, cloud independence at runtime, automatic failover, or completed provider replacement from documentation and artifact tests alone.
 
 ## 5. Other gaps retained
 
