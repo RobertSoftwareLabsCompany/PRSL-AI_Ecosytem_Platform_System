@@ -6,10 +6,22 @@ import {
   CapabilityInvocation,
   CapabilityResult,
   ImplementationKind,
+  Modality,
 } from "./contracts.js";
 
 type AnyDefinition = CapabilityDefinition<unknown, unknown>;
 type AnyAdapter = CapabilityAdapter<unknown, unknown>;
+
+const IMPLEMENTATION_KINDS = new Set<ImplementationKind>(["deterministic", "non-ai", "ai", "hybrid"]);
+const LOCALITIES = new Set(["local", "remote", "hybrid"]);
+const MODALITIES = new Set<Modality>(["text", "image", "audio", "video", "structured-data", "other"]);
+const BOOLEAN_FEATURES = [
+  "streaming",
+  "structuredOutput",
+  "cancellation",
+  "toolInvocation",
+  "offlineExecution",
+] as const;
 
 function supportsFeatures(
   available: CapabilityFeatures,
@@ -18,11 +30,12 @@ function supportsFeatures(
   if (!required) return true;
   for (const [key, value] of Object.entries(required)) {
     if (key === "modalities") {
-      const requested = value as readonly string[];
-      if (!requested.every((item) => available.modalities.includes(item as never))) return false;
-    } else if (value === true && available[key as keyof CapabilityFeatures] !== true) {
-      return false;
-    } else if (value === false && available[key as keyof CapabilityFeatures] !== false) {
+      if (!Array.isArray(value) || !value.every((item) => available.modalities.includes(item as Modality))) {
+        return false;
+      }
+    } else if (BOOLEAN_FEATURES.includes(key as (typeof BOOLEAN_FEATURES)[number])) {
+      if (typeof value !== "boolean" || available[key as keyof CapabilityFeatures] !== value) return false;
+    } else {
       return false;
     }
   }
@@ -36,6 +49,65 @@ function includesKind(
   return !allowed || allowed.includes(kind);
 }
 
+function snapshotDefinition(definition: AnyDefinition): AnyDefinition {
+  if (!definition ||
+    typeof definition.id !== "string" || !definition.id.trim() ||
+    typeof definition.contractVersion !== "string" || !definition.contractVersion.trim() ||
+    typeof definition.validateInput !== "function" ||
+    typeof definition.validateOutput !== "function" ||
+    typeof definition.consentRequired !== "boolean"
+  ) {
+    throw new Error("Invalid capability definition.");
+  }
+  return Object.freeze({ ...definition });
+}
+
+function snapshotAdapter(adapter: AnyAdapter): AnyAdapter {
+  if (!adapter || typeof adapter.execute !== "function") {
+    throw new Error("Invalid capability adapter.");
+  }
+  const descriptor = adapter.descriptor;
+  if (
+    !descriptor ||
+    typeof descriptor.adapterId !== "string" || !descriptor.adapterId.trim() ||
+    !Array.isArray(descriptor.capabilityIds) || descriptor.capabilityIds.length === 0 ||
+    descriptor.capabilityIds.some((id) => typeof id !== "string" || !id.trim()) ||
+    new Set(descriptor.capabilityIds).size !== descriptor.capabilityIds.length ||
+    typeof descriptor.contractVersion !== "string" || !descriptor.contractVersion.trim() ||
+    !IMPLEMENTATION_KINDS.has(descriptor.implementationKind) ||
+    !LOCALITIES.has(descriptor.locality) ||
+    typeof descriptor.priority !== "number" || !Number.isFinite(descriptor.priority) ||
+    typeof descriptor.networkRequired !== "boolean" ||
+    typeof descriptor.enabled !== "boolean" ||
+    !descriptor.features ||
+    !Array.isArray(descriptor.features.modalities) ||
+    descriptor.features.modalities.some((modality) => !MODALITIES.has(modality)) ||
+    new Set(descriptor.features.modalities).size !== descriptor.features.modalities.length ||
+    BOOLEAN_FEATURES.some((feature) => typeof descriptor.features[feature] !== "boolean")
+  ) {
+    throw new Error("Invalid adapter descriptor.");
+  }
+
+  const features = Object.freeze({
+    modalities: Object.freeze([...descriptor.features.modalities]),
+    streaming: descriptor.features.streaming,
+    structuredOutput: descriptor.features.structuredOutput,
+    cancellation: descriptor.features.cancellation,
+    toolInvocation: descriptor.features.toolInvocation,
+    offlineExecution: descriptor.features.offlineExecution,
+  });
+  const descriptorSnapshot = Object.freeze({
+    ...descriptor,
+    capabilityIds: Object.freeze([...descriptor.capabilityIds]),
+    features,
+  });
+
+  return Object.freeze({
+    descriptor: descriptorSnapshot,
+    execute: adapter.execute.bind(adapter),
+  });
+}
+
 export class CapabilityResolver {
   private readonly definitions = new Map<string, AnyDefinition>();
   private readonly adapters: AnyAdapter[];
@@ -44,13 +116,23 @@ export class CapabilityResolver {
     definitions: readonly AnyDefinition[],
     adapters: readonly AnyAdapter[],
   ) {
-    for (const definition of definitions) {
+    for (const candidate of definitions) {
+      const definition = snapshotDefinition(candidate);
       if (this.definitions.has(definition.id)) {
         throw new Error(`Duplicate capability definition: ${definition.id}`);
       }
       this.definitions.set(definition.id, definition);
     }
-    this.adapters = [...adapters];
+
+    const adapterIds = new Set<string>();
+    this.adapters = adapters.map((candidate) => {
+      const adapter = snapshotAdapter(candidate);
+      if (adapterIds.has(adapter.descriptor.adapterId)) {
+        throw new Error(`Duplicate adapter ID: ${adapter.descriptor.adapterId}`);
+      }
+      adapterIds.add(adapter.descriptor.adapterId);
+      return adapter;
+    });
   }
 
   async execute<TInput, TOutput>(
@@ -134,7 +216,7 @@ export class CapabilityResolver {
         dataClassification: authorization.dataClassification,
         ...(invocation.signal ? { signal: invocation.signal } : {}),
       });
-    } catch (error) {
+    } catch {
       if (invocation.signal?.aborted) {
         throw new CapabilityError("execution_cancelled", "The operation was cancelled.");
       }

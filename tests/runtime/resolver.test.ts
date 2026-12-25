@@ -149,3 +149,43 @@ test("resolver rejects pre-cancelled invocations", async () => {
     (error: unknown) => error instanceof CapabilityError && error.code === "execution_cancelled",
   );
 });
+
+test("resolver snapshots adapter policy metadata at registration", async () => {
+  const localAdapter = new DeterministicTextSummaryAdapter();
+  const mutableDescriptor = JSON.parse(JSON.stringify(localAdapter.descriptor));
+  const mutableAdapter = {
+    descriptor: mutableDescriptor,
+    execute: localAdapter.execute.bind(localAdapter),
+  };
+  const resolver = new CapabilityResolver([textSummaryDefinition], [mutableAdapter]);
+
+  Object.assign(mutableDescriptor, {
+    locality: "remote",
+    networkRequired: true,
+    enabled: false,
+    priority: 1000,
+  });
+
+  const result = await resolver.execute(invocation());
+  assert.equal(result.metadata.adapterId, localAdapter.descriptor.adapterId);
+});
+
+test("resolver rejects duplicate adapter identifiers at registration", () => {
+  const adapter = new DeterministicTextSummaryAdapter();
+  assert.throws(
+    () => new CapabilityResolver([textSummaryDefinition], [adapter, adapter]),
+    /Duplicate adapter ID/u,
+  );
+});
+
+test("resolver rejects malformed adapter descriptors at registration", () => {
+  const adapter = new DeterministicTextSummaryAdapter();
+  const malformed = {
+    descriptor: { ...adapter.descriptor, priority: Number.NaN },
+    execute: adapter.execute.bind(adapter),
+  };
+  assert.throws(
+    () => new CapabilityResolver([textSummaryDefinition], [malformed]),
+    /Invalid adapter descriptor/u,
+  );
+});

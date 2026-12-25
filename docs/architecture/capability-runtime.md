@@ -35,7 +35,7 @@ Only the consuming system decides authorization, consent, purpose, data classifi
 | Replaceable adapter interface | `CapabilityAdapter<TInput, TOutput>` in the Core contracts | Keeps implementation details behind a stable typed boundary |
 | Deterministic fake | `src/architecture/adapters/deterministic-text-summary.ts` | Provides a local, network-free implementation for reproducible tests |
 | Architecture boundary tests | `tests/runtime/architecture-boundaries.test.ts` | Rejects external imports and model/vendor/credential identifiers inside the Core source |
-| Resolver tests | `tests/runtime/resolver.test.ts` | Verifies offline selection, authorization denial, invalid inputs, version mismatch, remote-processing restrictions, and cancellation |
+| Resolver tests | `tests/runtime/resolver.test.ts` | Verifies offline selection, authorization denial, invalid inputs, version mismatch, remote-processing restrictions, cancellation, immutable registration snapshots, duplicate adapter rejection, and malformed descriptor rejection |
 | Adapter conformance tests | `tests/runtime/adapter-conformance.test.ts` | Exercises the shared capability contract suite against deterministic and AI-classified test implementations |
 
 ## Resolution rules currently enforced
@@ -51,7 +51,7 @@ Only the consuming system decides authorization, consent, purpose, data classifi
 9. Restricted data is limited to local implementations.
 10. A cancelled invocation is rejected before execution and after an adapter returns.
 11. Output must satisfy the capability-owned validator.
-12. Adapter-specific exceptions are normalized to a stable internal failure.
+12. Adapter-specific exceptions are normalized to a stable internal failure.\n13. Capability definitions and adapter descriptors are validated and snapshotted at resolver construction; duplicate capability and adapter identifiers are rejected. Descriptor policy fields cannot be changed by mutating the caller-owned registration object after construction.
 
 No implicit retry, fallback, cross-provider disclosure, circuit breaker, or exactly-once guarantee is implemented.
 
