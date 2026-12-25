@@ -1,3 +1,5 @@
+[![Documentation Validation](https://github.com/RobertSoftwareLabsCompany/PRSL-AI_Ecosytem_Platform_System/actions/workflows/docs-validation.yml/badge.svg)](https://github.com/RobertSoftwareLabsCompany/PRSL-AI_Ecosytem_Platform_System/actions/workflows/docs-validation.yml)
+
 # PRSL-AI Ecosystem Platform
 
 A human-centered technology ecosystem developed by Robert Software Labs.
